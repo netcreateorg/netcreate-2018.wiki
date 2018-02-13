@@ -1,0 +1,1 @@
+This [article](https://www.keithcirkel.co.uk/how-to-use-npm-as-a-build-tool/) is quite informative despite its age.
