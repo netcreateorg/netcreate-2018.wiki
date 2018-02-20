@@ -36,7 +36,7 @@ npm install
 ```
 This should load all the dependencies from the Internet. After the updates have completed, you should be able to run the project by going the `build` directory and typing the following command:
 ```
-npm start
+npm run watch
 ```
 This will compile the project and start the application server. Open a browser and go to `localhost:3000` and you should see the app run.
 
