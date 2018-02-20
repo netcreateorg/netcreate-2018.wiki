@@ -31,12 +31,11 @@ git clone https://github.com/daveseah/netcreate-2018.git
 ```
 The above creates a folder in `dev` called `netcreate-2018`. Next jump into the folder and execute the following commands in terminal:
 ```
-cd netcreate-2018
+cd netcreate-2018/build
 npm install
 ```
 This should load all the dependencies from the Internet. After the updates have completed, you should be able to run the project by going the `build` directory and typing the following command:
 ```
-cd build
 npm start
 ```
 This will compile the project and start the application server. Open a browser and go to `localhost:3000` and you should see the app run.
