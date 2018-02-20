@@ -1,4 +1,4 @@
-### Tool Selection 
+### 001 Tool Selection 
 *refers to [commit 6ab5fd94](/daveseah/netcreate-2018/commit/6ab5fd944ecdf0f5e02af77d0d145d0f664a3f49)*
 
 In our original devplan, I allocated 4 days to port the old tools from PLAE to NetCreate. Our "day" estimate equals six actual working hours; as I reviewed various State of Javascript 2017 articles it occurred to me that 24 hours would be adequate time to make a few careful tool changes to gain improvements in compile speed and accessibility to generalist programmers. So far I've billed about 4 hours out of the 24 hours, though there are a lot of unbilled research hours that I consider part of professional practice, so I think this will pay off.
@@ -7,5 +7,5 @@ The major change is **the switch from Gulp to Brunch** as our general "build too
 
 I briefly toyed with **replacing React with HyperApp**, which is much smaller and shares the "less is more" philosophy. React has semantics that feel overblown and cumbersome, particularly its state management and property passing conventions.  Adding Redux also irritates me with its half-assed, poorly named approach to hooking it in. HyperApp, on review, looked much cleaner and appropriate for a small project like ours, and we were going to use our own state manager anyway from PLAE. HyperApp also understands JSX. However, I stayed with React because I was able to get it to work first, and I know Joshua has been looking into React so it would be nice to keep. React is HUGE too, so we can find more documentation and assistance with it.
 
-After a few hours of massaging things into place, we now have a skeleton build system in place with Brunch that will compile from our source directories. I also have stub javascript modules and React components, which use Brunch's module approach (replaces **requirejs**, which by many accounts is going the way of the dodo). With this base in place and working predictably, I can start adding additional libraries and build-out the skeleton webapp itself.
+After a few hours of massaging things into place, we now have a skeleton build system in place with Brunch that will compile from our source directories, launch a server, and handle livereload in the browser as source files change. I also have stub javascript modules and React components, which use Brunch's module approach (replaces **requirejs**, which by many accounts is going the way of the dodo). With this base in place and working predictably, I can start adding additional libraries and build-out the skeleton webapp itself.
 
