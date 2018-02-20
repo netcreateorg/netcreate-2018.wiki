@@ -1,0 +1,43 @@
+```
+WORK IN PROGRESS - LAST UPDATED 12/19/2018
+Current dev system is MacOS 10.12.x (Sierra)
+```
+
+#### 1. Install the Development Environment
+
+Prerequisites: **Git** and **Node**. 
+
+Git will be available if you've installed [XCode Command Line Tools](https://developer.apple.com/xcode/). You might be able to install the command line tools by going to the terminal and typing `xcode-select --install`, but I'm not sure if xcode already has to be installed.
+
+For Node, I'm **recommending using Node Version Manager (NVM)**, which can be installed after you've installed XCode Command Line Tools *and* have accepted the agreement. Here are [instructions for installing NVM](https://github.com/creationix/nvm#installation).
+
+We're using Node version 9.5.x. To install this using NVM:
+```
+nvm install 9.5
+nvm use 9.5
+```
+
+This project uses **[`brunch`](http://brunch.io/)** for managing the Javascript code compiling and application server. Once you have installed `nvm` and are using the right version of Node. You'll need to install the global version once as follows:
+```
+npm install -g brunch
+```
+
+#### 2. Grabbing the Source Code
+
+Next, find a place on your hard drive to store the project. I used `~/dev` for storing all my javascript projects. Then clone the repo from Github:
+```
+cd ~/dev
+git clone https://github.com/daveseah/netcreate-2018.git 
+```
+The above creates a folder in `dev` called `netcreate-2018`. Next jump into the folder and execute the following commands in terminal:
+```
+cd netcreate-2018
+npm install
+```
+This should load all the dependencies from the Internet. After the updates have completed, you should be able to run the project by going the `build` directory and typing the following command:
+```
+cd build
+npm start
+```
+This will compile the project and start the application server. Open a browser and go to `localhost:3000` and you should see the app run.
+
