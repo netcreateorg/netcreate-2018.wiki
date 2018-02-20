@@ -9,3 +9,8 @@ I briefly toyed with **replacing React with HyperApp**, which is much smaller an
 
 After a few hours of massaging things into place, we now have a skeleton build system in place with Brunch that will compile from our source directories, launch a server, and handle livereload in the browser as source files change. I also have stub javascript modules and React components, which use Brunch's module approach (replaces **requirejs**, which by many accounts is going the way of the dodo). With this base in place and working predictably, I can start adding additional libraries and build-out the skeleton webapp itself.
 
+### 002 Adding Client Libraries
+
+With the module system in place, I wanted to add the **Bootstrap 4.0.0 CSS Framework**. How hard could this be? Most of the **Brunch skeletons** that do an `npm install bootstrap` which also requires installing **jquery** and something called **popper**. There is not an inconsiderable amount of **brunch-config changing** to make these libraries declare globals that are compatible with the module system. This requires reading up about the idiosyncracies of Brunch plugin system. It was exactly the same with **RequireJS config**; it seems that Brunch hasn't escaped this. Very irritating.
+
+I wasn't in the mood to deal with it, so I made static copies of bootstrap, popper, jquery javascript AND css and stuffed them into the `vendor` folder. Brunch is smart enough to combine the js and css into the specified `nc-lib.js` and `nc-lib.css` files, which are included by `index.html`. 
