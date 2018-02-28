@@ -29,3 +29,7 @@ On disadvantage of using the jquery and bootstrap npm packages is that they are 
 ### 005 Determine View and Model Conventions  [53b275c3](/daveseah/netcreate-2018/commit/53b275c3324ba4d3f4b7441cf356ac4bf9608d16)
 
 **SUMMARY:** Can create plain HTML webapps now that still have access to its own instance of the modular system code; these are located in `app/assets/htmldemos`. Full-blown React apps are located in the `view` directory. Edit `init-appshell.jsx` to add routing paths and menu links.
+
+### 005 Determine View and Model Conventions [4e373119](/daveseah/netcreate-2018/commit/4e3731198d2d924b6ea1badfc70fd54e675bf74b)
+
+**SUMMARY:** Add Ben's D3 forcedemo HTML through our system in only five minutes. It lives in `app/assets/htmldemos/d3forcedemo`
