@@ -1,5 +1,6 @@
-### 001 Tool Selection 
-*refers to [commit 6ab5fd94](/daveseah/netcreate-2018/commit/6ab5fd944ecdf0f5e02af77d0d145d0f664a3f49)*
+### 001 Tool Selection [6ab5fd94](/daveseah/netcreate-2018/commit/6ab5fd944ecdf0f5e02af77d0d145d0f664a3f49)
+
+**SUMMARY:** Selected `brunch` as build tool, using `React` as our component framework.
 
 In our original devplan, I allocated 4 days to port the old tools from PLAE to NetCreate. Our "day" estimate equals six actual working hours; as I reviewed various State of Javascript 2017 articles it occurred to me that 24 hours would be adequate time to make a few careful tool changes to gain improvements in compile speed and accessibility to generalist programmers. So far I've billed about 4 hours out of the 24 hours, though there are a lot of unbilled research hours that I consider part of professional practice, so I think this will pay off.
 
@@ -9,8 +10,22 @@ I briefly toyed with **replacing React with HyperApp**, which is much smaller an
 
 After a few hours of massaging things into place, we now have a skeleton build system in place with Brunch that will compile from our source directories, launch a server, and handle livereload in the browser as source files change. I also have stub javascript modules and React components, which use Brunch's module approach (replaces **requirejs**, which by many accounts is going the way of the dodo). With this base in place and working predictably, I can start adding additional libraries and build-out the skeleton webapp itself.
 
-### 002 Adding Client Libraries
+### 002 Adding Client Libraries [cc7ef5934](/daveseah/netcreate-2018/commit/cc7ef5934d543949fd1ac04b7468b3e4735b1d10)
+
+**SUMMARY:** Added Bootstrap 4.0.0 and dependencies Popper, jQuery to NetCreate as CDN libraries because this seemed more efficient.
 
 With the module system in place, I wanted to add the **Bootstrap 4.0.0 CSS Framework**. How hard could this be? Most of the **Brunch skeletons** that do an `npm install bootstrap` which also requires installing **jquery** and something called **popper**. There is not an inconsiderable amount of **brunch-config changing** to make these libraries declare globals that are compatible with the module system. This requires reading up about the idiosyncracies of Brunch plugin system. It was exactly the same with **RequireJS config**; it seems that Brunch hasn't escaped this. Very irritating.
 
 On disadvantage of using the jquery and bootstrap npm packages is that they are HUGE and have many dependencies when you do an `npm install`. I wasn't in the mood to deal with it, so I made **static copies** of bootstrap, popper, jquery javascript AND css by going to the Bootstrap 4 example page (make sure you don't go to the alpha version, since the syntax has changed on release). Then I stuffed them into the `vendor` folder. Brunch is smart enough to combine the js and css into the `joinTo` props of brunch-config, which point to `nc-lib.js` and `nc-lib.css` files respectively. These are included by `index.html`. 
+
+### 003 Module Reorganization [090eebc3](/daveseah/netcreate-2018/commit/090eebc3dcc6c3e220715e3f3450cf0375ea7b18)
+
+**SUMMARY:** Reverse decision to use static vendor libraries for `bootstrap` and `jquery`; now using NPM integration feature of `brunch` to include in the library bundle. This seems like a better way to do it.
+
+### 004 Add React, ReactRouter [3f895159](/daveseah/netcreate-2018/commit/3f895159eaddd7b363fc32cc77ad023d9ca6b814)
+
+**SUMMARY:** The `init.jsx` file is in the same directory as `init-appshell.jsx`, which draws the main UI. It's now easier to add the menu link AND route information by editing just `init-appshell.jsx`. Rewrite `import` statements (which are used by `webpack` into CommonJS-style `const mod = require('modulename')` calls.
+
+### 005 Determine View and Model Conventions  [53b275c3](/daveseah/netcreate-2018/commit/53b275c3324ba4d3f4b7441cf356ac4bf9608d16)
+
+**SUMMARY:** Can create plain HTML webapps now that still have access to its own instance of the modular system code; these are located in `app/assets/htmldemos`. Full-blown React apps are located in the `view` directory. Edit `init-appshell.jsx` to add routing paths and menu links.
