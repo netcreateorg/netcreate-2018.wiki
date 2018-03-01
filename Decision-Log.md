@@ -34,6 +34,10 @@ On disadvantage of using the jquery and bootstrap npm packages is that they are 
 
 **SUMMARY:** Add Ben's D3 forcedemo HTML through our system in only five minutes. It lives in `app/assets/htmldemos/d3forcedemo`
 
+There are two stages to the NetCreate prototype development. In the first stage, we are making simple single-page HTML demos to play with the concepts behind interface design and visualization approaches. These are like code playpens, loading libraries from CDNs and incorporating scripts and styles in-line in a single HTML document. In the second stage, we take the good parts from these demos and integrate them into a system that provides networked and persistent data storage inside a React-based framework. 
+
+To make an HTML playpen app, you save it into `assets/htmldemos`. To make a system module, you save it into `app/view`. Then, modify `app/init-appshell.jsx` to add clickable links to the code.
+
 ### 006 Event Conventions
 
 **SUMMARY:** We are using the "Level 2 DOM Events" style that looks like `target.addEventListener('click', function (event) { ... });`
