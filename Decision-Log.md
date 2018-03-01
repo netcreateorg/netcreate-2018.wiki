@@ -33,3 +33,11 @@ On disadvantage of using the jquery and bootstrap npm packages is that they are 
 ### 005 Determine View and Model Conventions [4e373119](/daveseah/netcreate-2018/commit/4e3731198d2d924b6ea1badfc70fd54e675bf74b)
 
 **SUMMARY:** Add Ben's D3 forcedemo HTML through our system in only five minutes. It lives in `app/assets/htmldemos/d3forcedemo`
+
+### 006 Event Conventions
+
+**SUMMARY:** We are using the "Level 2 DOM Events" style that looks like `target.addEventListener('click', function (event) { ... });`
+
+In the past, our system design tended to follow the example of Javascript code on the Internet, which used a blend of various techniques dating from ancient inline-html (`<button onclick="myClickHandler()"/>`) to the more recent assigned to a handler property (`button.onclick = function (event) { ... }`). It's better to use the `addEventListener` form, which is pretty newish, because it allows multiple subscribers to the same target AND you can remove them too. We've also used different conventions for expressing the idea of notification as "notifiers", "subscribers", "callbacks", "transactions", "remote procedure calls", and so forth. Moving forward we'll try to make these all part of a big event system so there is less to remember. 
+
+See [EventTarget interface](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) and [Event interface](https://developer.mozilla.org/en-US/docs/Web/API/Event) for details.
