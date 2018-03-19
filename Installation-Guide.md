@@ -40,3 +40,6 @@ npm start
 ```
 This will compile the project and start the application server. Open a browser and go to `localhost:3000` and you should see the app run.
 
+#### 3. Updating the Code
+
+Periodically you might update your repo by doing a git pull through SourceTree. Make sure you run `npm install` afterwards, as it's quite likely that there are new dependencies in the libraries if it's been a while since your last pull.
