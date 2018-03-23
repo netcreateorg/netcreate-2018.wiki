@@ -4,8 +4,8 @@ There are several patterns that we (will) commonly see in NetCreate:
 
 * Browser Level 2 Event handlers, using `<DOM_Element>.addListener()`
 * Application-defined Events handled by EventEmitter pattern using `UNISYS.On()` and fired using `UNISYS.Emit()`
-* Application Lifecycle Events hooked by `UNISYS.Hook()`
-* Application State change events via `UNISYS.SetState()` and `UNISYS.OnStateChange()`
+* Application Lifecycle Events hooked by `UNISYS.Hook()` (supercedes `SYSLOOP` module)
+* Application State change events via `UNISYS.SetState()` and `UNISYS.OnStateChange()` (supercedes `UISTATE` module)
 * Network Message handlers defined by `UNISYS.RegisterMessage()` and invoked by `UNISYS.Call()` and `UNISYS.Broadcast()`.
 * (TBD) Mode changes events and Setting Sets associated with mode hierarchies
 * (TBD) Stream events (includes WebSockets)
