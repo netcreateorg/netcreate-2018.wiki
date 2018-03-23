@@ -45,3 +45,30 @@ To make an HTML playpen app, you save it into `assets/htmldemos`. To make a syst
 In the past, our system design tended to follow the example of Javascript code on the Internet, which used a blend of various techniques dating from ancient inline-html (`<button onclick="myClickHandler()"/>`) to the more recent assigned to a handler property (`button.onclick = function (event) { ... }`). It's better to use the `addEventListener` form, which is pretty newish, because it allows multiple subscribers to the same target AND you can remove them too. We've also used different conventions for expressing the idea of notification as "notifiers", "subscribers", "callbacks", "transactions", "remote procedure calls", and so forth. Moving forward we'll try to make these all part of a big event system so there is less to remember. 
 
 See [EventTarget interface](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) and [Event interface](https://developer.mozilla.org/en-US/docs/Web/API/Event) for details.
+
+### 007 Conversion to 2-space TABS as SPACES [6397f0a4](/daveseah/netcreate-2018/commit/6397f0a41bd4aed26e539943a1e997e81914dc57)
+
+**SUMMARY:** We're using spaces as tabs, with a tab size of 2. It's possible to configure SublimeText to make this not-terrible in editing.
+
+The big advantage of 2-space tabs is that nested HTML and JSX is more compact. The advantage of spaces is that the text can be pasted easily into a web page without the tabs expanding the the giant default of 8 spaces. The disadvantage of spaces is that pressing TAB inserts two spaces, which requires TWO BACKSPACE PRESSES. There's an increase in file size too, but file sizes have not been a big deal for 10 years.
+
+There are **SublimeText settings** that fix the "two backspace presses" issue. Here are the settings I am using in the syntax-specific settings for .js and .jsx files:
+```
+"translate_tabs_to_spaces": true,
+"use_tab_stops": true,
+"tab_size": 2,
+"detect_indentation": true,
+"draw_white_space": "all",
+"trim_trailing_white_space_on_save": false,
+```
+Also, we're using [editorconfig](http://editorconfig.org) to help enforce the tabsize/tabstyle standard as defined in the [.editorconfig](/daveseah/netcreate-2018/blob/6397f0a41bd4aed26e539943a1e997e81914dc57/build/.editorconfig) file
+
+### 008 Unified EventEmitter and MessageEmitter
+
+**SUMMARY:** Expanding on 006, adding conventions for APIs that use Events (local scope) and Messages (network scope) with best practices for implementing asynchronous code. We also account for "event-driven" situations (e.g. user interface updates and data binding) and "event-like" scenarios (e.g. application lifecycle, tracking mode switches)
+
+Our previous system design didn't use a consistent approach to handling callbacks, event handling, and change notification. We tended to use whatever was convenient at the time of writing the code. This has lead to confusion in knowing what approach to use at what time within the context of a webapp. We don't have best practices for writing asynchronous event-driven code other than what is implicitly established by code style and key modules like UNISYS and SYSLOOP.
+
+See [page] for breakdown
+
+
