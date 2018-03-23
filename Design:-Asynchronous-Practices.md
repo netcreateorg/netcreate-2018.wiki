@@ -1,6 +1,6 @@
-NETCREATE is a networked single-page Javascript webapp. One of the complicated parts of writing this kind of program sequencing operations that depend on previous operations to complete; you can't easily write procedural code that does this and it's easy to write crappy code that is difficult to debug. 
+NETCREATE is a networked single-page Javascript webapp. One of the complications of this kind of program is **sequencing operations that depend on previous operations to complete**; you can't easily write procedural code that does this and it's easy to write crappy code that is difficult to debug. 
 
-We've created modules in the past like UNISYS, SYSLOOP, and UISTATE to handle difficult event-like asynchronous operations, and we are going to extend the help to other common scenarios. UNISYS will take on UISTATE and SYSLOOP features with a more consistent syntax so you don't have to remember so many things. We're also going to make use of new features of ES6 and ES7 Javascript to write more robust and compact code.
+In the past we've created modules that handle difficult event-like asynchronous sequential operations (e.g. reliable network messaging), and we are going to generalize the mechanism for other common scenarios. UNISYS will take on UISTATE and SYSLOOP features with a more consistent syntax so you don't have to remember so many things. We're also going to make use of new features of ES6 and ES7 Javascript to write more robust and compact code.
 
 ## Common Patterns of Asynchronous Use
 
