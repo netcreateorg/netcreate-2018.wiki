@@ -44,8 +44,9 @@ MOD.GetAsyncData()
   return moreData; // this is a promise, but magic happens
 })
 .then(function(data){
-  // data contains the result of GetMoreAsyncData()
-  console.log('got',moreData);
+  // data contains the result of GetMoreAsyncData(), which was
+  // returned above as 'moreData'
+  console.log('got moreData',data);
 });
 ```
 At this point, the confusing issue is that there is **internal code magic** that makes it so the `then()` chain functions receive data instead of the previously-returned Promise object. This obscures the logic and requires you to know what a Promise does. It's confusing and stupid, but it's vastly improved with the ES7 Javascript standard's new keywords `await` and `async`. Now you can write code that **looks synchronous** and **resembles sensible logic**. The Promise chain above turns into this (note **async** in front of `function` and **await** keywords in front of the `MOD` calls)
