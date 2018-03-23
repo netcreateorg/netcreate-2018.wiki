@@ -8,6 +8,7 @@ There are several patterns that we (will) commonly see in NetCreate:
 * Application State change events via `UNISYS.SetState()` and `UNISYS.OnStateChange()`
 * Network Message handlers defined by `UNISYS.RegisterMessage()` and invoked by `UNISYS.Call()` and `UNISYS.Broadcast()`.
 * (TBD) Mode changes events and Setting Sets associated with mode hierarchies
+* (TBD) Stream events (includes WebSockets)
 
 For our own modules that implement API functions of an asynchronous nature, we'll be using both **Promises** and **ES7 asynch/await**. Promises gives us the ability to chain asynchronous operations, whereas Asynch/Await provides an alternative syntax for using Promises that makes code easier to read. 
 
