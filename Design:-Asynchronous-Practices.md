@@ -1,4 +1,8 @@
-A networked single-page Javascript webapp is event-driven. Many browser capabilities are exposed as a non-blocking function call that uses a callback function to return its value after some time has passed. The graphical user interface also generate events when it is modified by the user. 
+NETCREATE is a networked single-page Javascript webapp. One of the complicated parts of writing this kind of program sequencing operations that depend on previous operations to complete; you can't easily write procedural code that does this and it's easy to write crappy code that is difficult to debug. 
+
+We've created modules in the past like UNISYS, SYSLOOP, and UISTATE to handle difficult event-like asynchronous operations, and we are going to extend the help to other common scenarios. UNISYS will take on UISTATE and SYSLOOP features with a more consistent syntax so you don't have to remember so many things. We're also going to make use of new features of ES6 and ES7 Javascript to write more robust and compact code.
+
+## Common Patterns of Asynchronous Use
 
 There are several patterns that we (will) commonly see in NetCreate:
 
