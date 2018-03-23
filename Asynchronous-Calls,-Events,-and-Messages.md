@@ -47,9 +47,7 @@ MOD.GetAsyncData()
   console.log('got',moreData);
 });
 ```
-At this point, the confusing issue is that **Promises are smart enough to convert between values and Promises that return values**, and there is internal code magic that makes it so the `then()` chain functions receive data instead of some funky Promise object. It's confusing and stupid, but with the ES7 Javascript standard there are new keywords `await` and `async` that make it possible to **write asynchronous code that looks synchronous**.
-
-The Promise chain above turns into this (note **async** and **await** use)
+At this point, the confusing issue is that there is **internal code magic** that makes it so the `then()` chain functions receive data instead of the previously-returned Promise object. This obscures the logic and requires you to know what a Promise does. It's confusing and stupid, but it's vastly improved with the ES7 Javascript standard's new keywords `await` and `async`. Now you can write code that **looks synchronous** and **resembles sensible logic**. The Promise chain above turns into this (note **async** in front of `function` and **await** keywords in front of the `MOD` calls)
 ``` js
 // 4. await/async version of Example 3
 // first define an async function
