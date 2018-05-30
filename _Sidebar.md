@@ -8,7 +8,7 @@ TECH DESIGN
 
 * [System Design Goals](/daveseah/netcreate-2018/wiki/WIP-System-Overview-for-Demo)
 * [Design: Asynchonous Practices](/daveseah/netcreate-2018/wiki/Design:-Asynchronous-Practices)
-* [Design: UI Event Practices](/daveseah/netcreate-2018/wiki/Design:-UI-System-Practices)
+* [Design: UI System Improvements](/daveseah/netcreate-2018/wiki/Design:-UI-System-Improvements)
 
 MISC
 
