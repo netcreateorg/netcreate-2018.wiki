@@ -128,7 +128,7 @@ let state = UDATA.State('namespace');
 
 // subscribe/unsubscribe to changes to 'namespace'
 let stateHandler = (stateChangeObj)=>{ /*code*/ };
-UDATA.OnStateChange( 'namespace', stateHandler [,dst_uid] );
+UDATA.OnStateChange( 'namespace', stateHandler );
 UDATA.OffStateChange( 'namespace', stateHandler );
 ```
 
