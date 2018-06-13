@@ -4,12 +4,16 @@ PROJECT INFO
 * [Installation Guide](/daveseah/netcreate-2018/wiki/Installation-Guide)
 * [Decision Log](/daveseah/netcreate-2018/wiki/Decision-Log)
 
-TECH DESIGN
+DESIGN PHILOSOPHY
 
 * [System Design Goals](/daveseah/netcreate-2018/wiki/WIP-System-Overview-for-Demo)
 * [Design: Asynchonous Practices](/daveseah/netcreate-2018/wiki/Design:-Asynchronous-Practices)
-* [Design: UI System Improvements](/daveseah/netcreate-2018/wiki/Design:-UI-System-Improvements)
-* [Design: UNISYS Reference](/daveseah/netcreate-2018/wiki/Design:-UNISYS-Reference)
+
+ARCHITECTURE
+* [UI Data Flow Management](/daveseah/netcreate-2018/wiki/Design:-UI-System-Improvements)
+
+REFERENCE
+* [Reference: UNISYS](/daveseah/netcreate-2018/wiki/Reference:-UNISYS)
 
 MISC
 
