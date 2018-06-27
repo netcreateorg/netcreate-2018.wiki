@@ -1,0 +1,16 @@
+
+# VSCODE ignores
+.vscode/*
+# don't ignore these
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mdpreview.css
+
+# SUBLIMETEXT ignores
+# Workspace files are user-specific
+*.sublime-workspace
+# SUBLIME Project files should be checked into the repository, unless a significant
+# proportion of contributors will probably not be using Sublime Text
+*.sublime-project

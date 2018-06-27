@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		// Markdown preview stylesheet overrides
+		"markdown.styles": [
+			".vscode/mdpreview.css"
+		]
+	}
+}

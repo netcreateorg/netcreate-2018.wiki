@@ -1,0 +1,4 @@
+/* vscode style overrides for markdown preview */
+pre.hljs code > div {
+    padding: 0;
+}
