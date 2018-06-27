@@ -69,6 +69,8 @@ Also, we're using [editorconfig](http://editorconfig.org) to help enforce the ta
 
 Our previous system design didn't use a consistent approach to handling callbacks, event handling, and change notification. We tended to use whatever was convenient at the time of writing the code. This has lead to confusion in knowing what approach to use at what time within the context of a webapp. We don't have best practices for writing asynchronous event-driven code other than what is implicitly established by code style and key modules like UNISYS and SYSLOOP.
 
-See [page] for breakdown
+### 009 Review Autocomplete Demo
+
+The AutoCompleteDemo has been refactored to use the Unified EventEmitter/MessageEmitter in a redesigned UNisis
 
 
