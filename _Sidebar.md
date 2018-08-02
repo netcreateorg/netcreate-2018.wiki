@@ -2,17 +2,16 @@ PROJECT INFO
 
 * [Home](/daveseah/netcreate-2018/wiki)
 * [Installation Guide](/daveseah/netcreate-2018/wiki/Installation-Guide)
-* [Documentation ToDo](/daveseah/netcreate-2018/Documentation-To-Do)
+* [Documentation ToDo](/daveseah/netcreate-2018/Documentation-ToDo)
 * [Decision Log](/daveseah/netcreate-2018/wiki/Decision-Log)
 * [Useful Reading](/daveseah/netcreate-2018/wiki/Informative-Reads)
 
 DESIGN
 
 * [Design Goals](/daveseah/netcreate-2018/wiki/WIP-System-Overview-for-Demo)
-* [design: Asynchonous Practices](/daveseah/netcreate-2018/wiki/Design:-Asynchronous-Practices)
-* [arch: UNISYS Remote Message Invocation](/daveseah/netcreate-2018/wiki/Arch:-UNISYS-RMI)
-* [design: UI Data Flow Management](/daveseah/netcreate-2018/wiki/Design:-UI-Data-Flow)
+* [Code Review of AutoComplete Demo UI Dataflow](/daveseah/netcreate-2018/wiki/Review-of-AutoCompleteDemo) and followup [UI Dataflow Design](/daveseah/netcreate-2018/wiki/UI-Dataflow-Design)
+* [UNISYS Architecture](/daveseah/netcreate-2018/wiki/UNISYS-Architecture)
 
 REFERENCE
-* [ref: UNISYS](/daveseah/netcreate-2018/wiki/Reference:-UNISYS)
-* [howto: Debugging Guide](/daveseah/netcreate-2018/wiki/HowTo:-Debugging)
+* [UNISYS Reference](/daveseah/netcreate-2018/wiki/UNISYS-Reference)
+* [Debugging Guide](/daveseah/netcreate-2018/wiki/Debugging-HowTo)
