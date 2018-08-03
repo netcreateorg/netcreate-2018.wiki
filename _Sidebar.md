@@ -11,7 +11,7 @@ DESIGN
 * [Design Goals](/daveseah/netcreate-2018/wiki/WIP-System-Overview-for-Demo)
 * [Code Review: Old UI Dataflow](/daveseah/netcreate-2018/wiki/Review-of-AutoCompleteDemo) and followup [UI Dataflow Design](/daveseah/netcreate-2018/wiki/UI-Dataflow-Design)
 * [UNISYS Architecture](/daveseah/netcreate-2018/wiki/UNISYS-Architecture)
-* [User Sessions](/davidseah/netcreate-2018/wiki/User-Sessions)
+* [User Sessions](/daveseah/netcreate-2018/wiki/Users-Sessions)
 
 REFERENCE
 * [UNISYS Reference](/daveseah/netcreate-2018/wiki/UNISYS-Reference)
