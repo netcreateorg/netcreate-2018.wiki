@@ -9,9 +9,8 @@ Prerequisites: **Git** and **Node**.
 
 Git will be available if you've installed [XCode Command Line Tools](https://developer.apple.com/xcode/). You might be able to install the command line tools by going to the terminal and typing `xcode-select --install`, but I'm not sure if xcode already has to be installed.
 
-For Node, I'm **recommending using Node Version Manager (NVM)**, which can be installed after you've installed XCode Command Line Tools *and* have accepted the agreement. Here are [instructions for installing NVM](https://github.com/creationix/nvm#installation).
+For Node, I'm **recommending using Node Version Manager (NVM)**, which can be installed after you've installed XCode Command Line Tools *and* have accepted the agreement. Here are [instructions for installing NVM on Mac](Installation-Notes-(Supplemental)#nvm-on-mac).
 
-We're using Node version 9.5.x. To install this using NVM:
 ```
 nvm install 9.5
 nvm use 9.5
@@ -21,6 +20,8 @@ This project uses **[`brunch`](http://brunch.io/)** for managing the Javascript 
 ```
 npm install -g brunch
 ```
+
+That's it! You can optionally install [suggested tools](Installation-Notes-(Supplemental)#dev-tools).
 
 #### 2. Grabbing the Source Code
 
