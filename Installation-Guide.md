@@ -1,45 +1,47 @@
 ```
-WORK IN PROGRESS - LAST UPDATED 12/19/2018
-Current dev system is MacOS 10.12.x (Sierra)
+WORK IN PROGRESS - LAST UPDATED 08/15/2018
+Current dev system is MacOS 10.13.x (High Sierra)
 ```
 
-#### 1. Install the Development Environment
+#### 0. Install the Development Environment
 
-Prerequisites: **Git** and **Node**. 
+If you are installing on a clean system, you will need to install **Git** and **Node** (as managed by **nvm**). 
 
-Git will be available if you've installed [XCode Command Line Tools](https://developer.apple.com/xcode/). You might be able to install the command line tools by going to the terminal and typing `xcode-select --install`, but I'm not sure if xcode already has to be installed.
+1. open **Terminal** app
+2. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
+3. enter `xcode-select --install` (accept dialog box, then wait for completion)
+4. enter `mkdir .nvm; touch .bash_profile` (create necessary files and directory in your user folder)
+5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
+6. enter `cd dev` (switch to your 'dev' folder)
+7. enter `nvm install 9.5` (install the minimum required version of nodeJS)
+8. enter `nvm use 9.5` (tell system to use nodeJS 9.5, which you just installed)
 
-For Node, I'm **recommending using Node Version Manager (NVM)**, which can be installed after you've installed XCode Command Line Tools *and* have accepted the agreement. Here are [instructions for installing NVM on Mac](Installation-Notes-(Supplemental)#nvm-on-mac).
+This project requires **[`brunch`](http://brunch.io/)**, a command-line build tool for managing code compilation. You'll need to install the brunch tool **once**:
 
-```
-nvm install 9.5
-nvm use 9.5
-```
+* enter `npm install -g brunch`
 
-This project uses **[`brunch`](http://brunch.io/)** for managing the Javascript code compiling and application server. Once you have installed `nvm` and are using the right version of Node. You'll need to install the global version once as follows:
-```
-npm install -g brunch
-```
-
-That's it! You can optionally install [suggested tools](Installation-Notes-(Supplemental)#dev-tools).
+Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the installation process and other useful dev tools. Or just contact Dave or Ben.
 
 #### 2. Grabbing the Source Code
 
-Next, find a place on your hard drive to store the project. I used `~/dev` for storing all my javascript projects. Then clone the repo from Github:
+In Terminal change your working directory to where you will be keeping the NetCreate code. I use `~/dev` here as the example. 
+
+Clone the repo from Github:
+
+1. open **Terminal** app
+2. enter `cd ~/dev`
+3. enter `git clone https://github.com/daveseah/netcreate-2018.git`
+4. enter `cd netcreate-2018/build`
+5. enter `npm install`
 ```
-cd ~/dev
-git clone https://github.com/daveseah/netcreate-2018.git 
-```
-The above creates a folder in `dev` called `netcreate-2018`. Next jump into the folder and execute the following commands in terminal:
-```
-cd netcreate-2018/build
-npm install
-```
-This should load all the dependencies from the Internet. After the updates have completed, you should be able to run the project by going the `build` directory and typing the following command:
-```
-npm run dev
-```
-This will compile the project and start the application server. Open a browser and go to `localhost:3000` and you should see the app run.
+This should load all the dependencies from the Internet, which may take several minutes.
+
+Run the project from the `build` directory:
+
+* enter `npm run dev` (compile and run the project)
+* open Chrome and browse to **localhost:3000*
+
+For status messages, both Terminal and the Chrome Javascript console will emit information. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
 
 #### 3. Updating the Code
 
