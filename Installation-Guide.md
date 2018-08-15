@@ -5,7 +5,7 @@ Current dev system is MacOS 10.13.x (High Sierra)
 
 ## Installing the Development Environment
 
-If you are installing on a clean system, you will need to install **Git** and **Node** (as managed by **nvm**). 
+If you are installing on a clean system, you will need to install **[`Git`](https://git-scm.com/)** and **[`Node`](https://nodejs.org/en/)** (as managed by **[`nvm`](https://github.com/creationix/nvm/#installation)**). 
 
 1. open **Terminal** app
 2. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
