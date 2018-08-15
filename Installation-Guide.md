@@ -1,6 +1,6 @@
 ```
-WORK IN PROGRESS - LAST UPDATED 08/15/2018
-Current dev system is MacOS 10.13.x (High Sierra)
+WORK IN PROGRESS - UPDATED 08/15/2018
+last tested on clean MacOS 10.13.6 (High Sierra) system
 ```
 
 ## Installing the Development Environment
