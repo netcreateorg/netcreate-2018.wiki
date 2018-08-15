@@ -39,7 +39,7 @@ This should load all the dependencies from the Internet, which may take several 
 Run the project from the `build` directory:
 
 * enter `npm run dev` (compile and run the project)
-* open Chrome and browse to **localhost:3000*
+* open Chrome and browse to **localhost:3000**
 
 For status messages, both Terminal and the Chrome Javascript console will emit information. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
 
