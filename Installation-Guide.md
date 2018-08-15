@@ -33,7 +33,7 @@ Clone the repo from Github:
 3. enter `git clone https://github.com/daveseah/netcreate-2018.git`
 4. enter `cd netcreate-2018/build`
 5. enter `npm install`
-```
+
 This should load all the dependencies from the Internet, which may take several minutes.
 
 Run the project from the `build` directory:
