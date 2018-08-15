@@ -3,7 +3,7 @@ WORK IN PROGRESS - LAST UPDATED 08/15/2018
 Current dev system is MacOS 10.13.x (High Sierra)
 ```
 
-#### 0. Install the Development Environment
+## Installing the Development Environment
 
 If you are installing on a clean system, you will need to install **Git** and **Node** (as managed by **nvm**). 
 
@@ -22,7 +22,7 @@ This project requires **[`brunch`](http://brunch.io/)**, a command-line build to
 
 Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the installation process and other useful dev tools. Or just contact Dave or Ben.
 
-#### 2. Grabbing the Source Code
+## Download and Run the Source Code
 
 In Terminal change your working directory to where you will be keeping the NetCreate code. I use `~/dev` here as the example. 
 
@@ -43,6 +43,6 @@ Run the project from the `build` directory:
 
 For status messages, both Terminal and the Chrome Javascript console will emit information. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
 
-#### 3. Updating the Code
+## Updating the Source Code
 
-Periodically you might update your repo by doing a git pull through SourceTree. Make sure you run `npm install` afterwards, as it's quite likely that there are new dependencies in the libraries if it's been a while since your last pull.
+Periodically you might update your repo by doing a git pull through the **SourceTree** app. Make sure you run `npm install` afterwards, as it's quite likely that there are new dependencies in the libraries if it's been a while since your last pull.
