@@ -62,7 +62,7 @@ To run the project from the `build` directory.
 When the dev team releases a code update, you can use **Terminal** to do an update:
 
 * open **Terminal** and `cd` to the project `build` directory.
-* be sure you are in the right "branch" by entering `git status` (normally testing code is in `dev`)
+* be sure you are in the right "branch" by entering `git status` (we use `dev` for latest test release)
 * enter `git pull` to update the source code
 * enter `npm run clean` to erase old compiled files "just in case"
 * Enter `npm install` in case there are new libraries added
