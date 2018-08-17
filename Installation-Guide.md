@@ -44,7 +44,7 @@ This should load all the dependencies from the Internet. It may take several min
 
 To run the project from the `build` directory.
 
-* Open **Terminal** and `cd` to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`
+* open **Terminal** and `cd` to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`
 * enter `npm run dev` (compile and run the project)
 * open Chrome on the same computer and browse to **localhost:3000**
 * optionally open Chrome on another computer on the same LAN and browser to the "client" address shown on the terminal output (you may need to scroll up to see it)
@@ -55,17 +55,17 @@ To run the project from the `build` directory.
 
 When the dev team releases a code update, you can use **Terminal** to do an update:
 
-* Open **Terminal** and `cd` to the project `build` directory.
-* Make sure you are in the right "branch" by entering `git status`. Normally the testing code is on the `dev` branch.
-* Enter `git pull` to update the source code
-* Enter `npm run clean`
+* open **Terminal** and `cd` to the project `build` directory.
+* be sure you are in the right "branch" by entering `git status` (normally testing code is in `dev`)
+* enter `git pull` to update the source code
+* enter `npm run clean` to erase old compiled files "just in case"
 * Enter `npm install` in case there are new libraries added
 * Enter `npm run dev` to run the project
 
 NOTE: If you have **modified the source code** you will see a warning about losing changes. To do the `git pull` command, you will have to do one of the following first:
 
-* `git stash push` to keep them
-* `git reset --hard HEAD` to delete them
+* `git stash push` to keep changes you've made
+* `git reset --hard HEAD` to delete changes FOREVER
 
 NOTE: You can also do the `git pull` through the **SourceTree** app, which provides a GUI that is a little easier to use than the command line. This is what we actually for our day-to-day.
 
