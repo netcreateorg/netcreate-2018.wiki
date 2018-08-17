@@ -25,7 +25,7 @@ Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the inst
 
 ## Download and Run the Source Code
 
-#### First-Time Source Code Installation
+### First-Time Source Code Installation
 
 In Terminal change your working directory to where you will be keeping the NetCreate code. I use `~/dev` here as the example. 
 
@@ -40,7 +40,7 @@ Clone the repo from Github:
 
 This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on. 
 
-#### Running NetCreate
+### Running NetCreate
 
 To run the project from the `build` directory.
 
