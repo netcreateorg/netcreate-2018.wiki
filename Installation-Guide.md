@@ -2,7 +2,13 @@
 WORK IN PROGRESS - UPDATED 08/15/2018
 last tested on clean MacOS 10.13.6 (High Sierra) system
 ```
-NetCreate is a webapp that runs on a local area network (LAN). You will **install** the code on a server computer, which becomes the "appserver" for client machines on the same LAN using the Chrome browser. The NetCreate server software will provide the URLS that client machines need to access the server. After **initial setup**, you'll just need to **run** and occasionally **update** the code.
+NetCreate is a webapp that runs on a local area network (LAN). 
+
+* You will **install** the code on a server computer (the "appserver", typically a Mac notebook)
+* The appserver is **run** using the **Terminal** app by entering command-line instructions.
+* People access the app from client computers using the Chrome browser. They muse be on the same LAN.
+
+After **initial setup**, you'll need to **run** and occasionally **update** the software from this Github repository (https://github.com/daveseah/netcreate-2018/)
 
 ## Installing the Development Environment
 
