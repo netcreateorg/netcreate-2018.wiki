@@ -2,6 +2,7 @@
 WORK IN PROGRESS - UPDATED 08/15/2018
 last tested on clean MacOS 10.13.6 (High Sierra) system
 ```
+NetCreate is a webapp that runs on a local area network (LAN). You will **install** the code on a server computer, which becomes the "appserver" for client machines on the same LAN using the Chrome browser. The NetCreate server software will provide the URLS that client machines need to access the server. After **initial setup**, you'll just need to **run** and occasionally **update** the code.
 
 ## Installing the Development Environment
 
@@ -24,25 +25,49 @@ Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the inst
 
 ## Download and Run the Source Code
 
+#### First-Time Source Code Installation
+
 In Terminal change your working directory to where you will be keeping the NetCreate code. I use `~/dev` here as the example. 
 
 Clone the repo from Github:
 
 1. open **Terminal** app
 2. enter `cd ~/dev`
-3. enter `git clone https://github.com/daveseah/netcreate-2018.git`
-4. enter `cd netcreate-2018/build`
-5. enter `npm install`
+3. enter `git clone https://github.com/daveseah/netcreate-2018.git` (you may be prompted to enter your github user/password)
+4. enter `git checkout dev`
+5. enter `cd netcreate-2018/build`
+6. enter `npm install`
 
-This should load all the dependencies from the Internet, which may take several minutes.
+This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on. 
 
-Run the project from the `build` directory:
+#### Running NetCreate
 
+To run the project from the `build` directory.
+
+* Open **Terminal** and `cd` to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`
 * enter `npm run dev` (compile and run the project)
-* open Chrome and browse to **localhost:3000**
+* open Chrome on the same computer and browse to **localhost:3000**
+* optionally open Chrome on another computer on the same LAN and browser to the "client" address shown on the terminal output (you may need to scroll up to see it)
 
-For status messages, both Terminal and the Chrome Javascript console will emit information. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
+**Reporting Problems:** For status messages, both Terminal and the Chrome Javascript console will emit information that may be helpful. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
 
 ## Updating the Source Code
 
-Periodically you might update your repo by doing a git pull through the **SourceTree** app. Make sure you run `npm install` afterwards, as it's quite likely that there are new dependencies in the libraries if it's been a while since your last pull.
+When the dev team releases a code update, you can use **Terminal** to do an update:
+
+* Open **Terminal** and `cd` to the project `build` directory.
+* Make sure you are in the right "branch" by entering `git status`. Normally the testing code is on the `dev` branch.
+* Enter `git pull` to update the source code
+* Enter `npm run clean`
+* Enter `npm install` in case there are new libraries added
+* Enter `npm run dev` to run the project
+
+NOTE: If you have **modified the source code** you will see a warning about losing changes. To do the `git pull` command, you will have to do one of the following first:
+
+* `git stash push` to keep them
+* `git reset --hard HEAD` to delete them
+
+NOTE: You can also do the `git pull` through the **SourceTree** app, which provides a GUI that is a little easier to use than the command line. This is what we actually for our day-to-day.
+
+You should be able follow the RUN instructions at this point.
+
