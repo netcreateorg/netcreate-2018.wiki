@@ -2,12 +2,12 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "/Users/sri/Dev/netcreate-2018/build/app/unisys"
 		}
 	],
 	"settings": {
-		// Markdown preview stylesheet overrides
-		"markdown.styles": [
-			".vscode/mdpreview.css"
-		]
+		"editor.renderWhitespace":"all"
 	}
 }
