@@ -2,111 +2,82 @@
 
 UNISYS is the name of our modular application data+communications library. It implements message-based lifecycle, event, and state management for web apps. It was designed to make communication between different module types (i.e. REACT and D3) and hierarchically nested components (REACT child components) as direct as possible while still imposing a logical structure that can be extended across a network.
 
-### WHY UNISYS?
-
-At the time we started creating modular Javascript web apps for STEP in 2014, there were few obvious patterns that fit our style of programming. The most popular application frameworks were EmberJS and Angular which did not include the notion of modular code resources as we were used to from more mature environments like C# and .NET. Our first pass at a system relied instead on a less popular framework named Durandal, which relied on used RequireJS to specify dependent code libraries that would be loaded before the body of the module was executed. In our first version of STEP, we used Durandal merely to load an HTML application shell with a DOM element that was accessed by a simulation engine using the ThreeJS library. To further modularize our code, we wrote a system called MASTER that handled the loading of submodules and components, initialized them in a predictable order of "phases", and then entered a timestep-driven "update phase" loop. The simulation engine (called SYSLOOP) did not care about web applications, but when STEP added remote devices (e.g. iPads) we had to add this support. To make it possible to coordinate communications simply between all devices and not go crazy, UNISYS was written to handle the difficult aspects of transactional asynchronous network messaging. 
-
-For NetCreate, we are merging the SYSLOOP and UNISYS concepts with global state management and a single style of event/message passing. The capabilities of the new UNISYS is described below.
-
 ## UNISYS CONCEPTS
 
-UNISYS is comprised of three parts: a main system library located in `system/unisys.js` and two helper objects. 
+UNISYS is comprised of three code objects: a main system library located in `system/unisys.js` and two helper objects. All three objects provide access to a particular aspect of UNISYS. 
 ``` js
-const UNISYS = require(`system/unisys`);
-var   UMOD   = UNISYS.NewModule(module.id);
-const UDATA  = UNISYS.NewDataLink(UMOD);
+const UNISYS = require(`system/unisys`);     // main system library
+var   UMOD   = UNISYS.NewModule(module.id);  // module w/ unique unisys ID
+const UDATA  = UNISYS.NewDataLink(UMOD);     // messaging and state access
 ```
 Through these modules, UNISYS provides the following support:
 
-* **[LIFECYCLE: Phase-based Code Execution](#lifecycle-phase-control)** - Code modules can register to system events such as INITIALIZE and LOADASSETS to run code at particular times during the application lifecycle. Code can be assured that EVERY module will have completely finished executing the previous phase, so dependencies are reliable. 
-* **[GLOBAL STATE: Namespace-addressible State Change Notification](#global-sate)** - Code modules can access a shared state object and subscribe to changes in sets of properties. REACT components can use this subscription mechanism, along with its own `setState()` method, to access a shared application state without the contortions of forwarding props or using ReactRedux. Other components outside the REACT component ecosystem can access the same state and subscription mechanism, enabling cross-module communication.
-* **[GLOBAL EVENTS: Message-based event passing](#global-events)** - Code modules can define their own events easily, for invocation by other UNISYS subscribers, using a simple syntax.
-* **[GLOBAL REMOTE PROCEDURES: Message-based asynchronous callback chains](#global-remote-procedure-calls)** - Code modules can register message handlers that receive a `data` object, optionally returning a response to the original caller asynchronously with support for chains of transactions. This also works across the network, simplify inter-application network communication.
+* `UMOD` **[LIFECYCLE: Phase-based Code Execution](#lifecycle-phase-control)** - Code modules can register to system events such as INITIALIZE and LOADASSETS to run code at particular times during the application lifecycle. Code can be assured that EVERY module will have completely finished executing the previous phase, so dependencies are reliable. 
+* `UDATA` **[GLOBAL STATE: Namespace-addressible State Change Notification](#global-sate)** - Code modules can access a shared state object and subscribe to changes in sets of properties. REACT components can use this subscription mechanism, along with its own `setState()` method, to access a shared application state without the contortions of forwarding props or using ReactRedux. Other components outside the REACT component ecosystem can access the same state and subscription mechanism, enabling cross-module communication.
+* `UDATA` **[GLOBAL EVENTS: Message-based event passing](#global-events)** - Code modules can define their own events easily, for invocation by other UNISYS subscribers, using a simple syntax.
+* `UDATA` **[GLOBAL REMOTE PROCEDURES: Message-based asynchronous callback chains](#global-remote-procedure-calls)** - Code modules can register message handlers that receive a `data` object, optionally returning a response to the original caller asynchronously with support for chains of transactions. This also works across the network, simplify inter-application network communication.
+
+There is also `UNISYS.Component`, a direct replacement for `React.Component`. It handles the UMOD and UDATA modules creation and exposes the pertinent methods so React components can participate in the UNISYS Lifecycle in a predictable manner.
 
 ---
 
 ## LIFECYCLE PHASE CONTROL
 
-UNISYS defines several "lifecycle phases" to help coordinate how multiple modules synchronize their internal state during initialization, configuration, setting changes, and so forth.
+UNISYS defines several "lifecycle phases" to help coordinate how multiple modules synchronize their internal state during initialization, configuration, setting changes, and so forth. UNISYS controls the entire application lifecycle. **UNISYS requires every registered hook function to complete before going to the next phase.** 
 
-The core functionality of lifecycle is accessed through the `UMOD.Hook()` method, which accepts a 'phasename' and an arrow function. The `Hook()` method is available on the UMOD object. Here is a simple example.
+For regular javascript modules, core functionality of lifecycle is accessed through the `UMOD.Hook()` method, which accepts a 'phasename' and an arrow function. The `Hook()` method is available on the UMOD object. Here is a simple example.
+
 ```js
 UMOD.Hook('INITIALIZE',()=>{
     // your initialization code here
 });
 ```
 
-#### PHASES
-The actual lifecycle phase names are defined in `system/event/lifecycle.js` and are currently:
-```
-'INITIALIZE'   - module may init empty data structures (called once)
-'LOADASSETS'   - module may load assets (called once)
-'RESET'        - module may clear/re-init data structures
-'CONFIGURE'    - module readies itself for public use
-'START'        - module may call any other module to help init itself
-'UPDATE'       - module receives an update tick
-'PREPAUSE'     - module should prepare to pause operation
-'PAUSE'        - module is paused
-'POSTPAUSE'    - module should prepare to resume operation
-'STOP'         - module should handle shutdown gracefully
-'UNLOADASSETS' - module can release any loaded assets
-'SHUTDOWN'     - application has stopped
-```
+For **React**: `UNISYS.Component` classes, a subset of hooks are exposed through a set of event handlers. Furthermore, not all lifecycle hooks are available to React, as our React "views" are initialized later in the application startup.
 
-#### TRIGGERING PHASES
-An application's master controller (e.g. a root level REACT component) can trigger phases by using UNISYS (not UMOD) calls. 
+#### PHASE HOOKS
 
-```js
-UNISYS.SystemInitialize() - 'INITIALIZE'
-UNISYS.EnterApp()         - 'LOADASSETS'
-UNISYS.SetupRun()         - 'RESET' - 'CONFIGURE' - 'START'
-UNISYS.Run()              - 'UPDATE'
-UNISYS.BeforePause()      - 'PREPAUSE'
-UNISYS.Paused()           - 'PAUSE'
-UNISYS.PostPause()        - 'POSTPAUSE'
-UNISYS.CleanupRun()       - 'STOP'
-UNISYS.ExitApp()          - 'UNLOADASSETS' - 'SHUTDOWN'
+The lifecycle phase names are defined in `system/event/lifecycle.js`: 
+```
+'TEST_CONF'    - boot:  reserved for test code initialization
+'INITIALIZE'   - boot:  initialize empty data structures
+'LOADASSETS'   - boot:  load any required assets into data
+'CONFIGURE'    - boot:  finalize internal data state
+'DOM_READY'    - boot:  root AppView has finished componentDidMount
+'RESET'        - setup: select runtime data structures and runmode
+'START'        - setup: any modules may start talking to each other
+'APP_READY'    - setup: tell network app is ready
+'RUN'          - setup: system has started running
+'UPDATE'       - run:   receives an update tick
+'PREPAUSE'     - run:   should prepare to pause operation
+'PAUSE'        - run:   is paused
+'POSTPAUSE'    - run:   should prepare to resume RUN lifecycle
+'STOP'         - stop:  should handle shutdown gracefully
+'UNLOADASSETS' - stop:  can release any loaded assets
+'SHUTDOWN'     - stop:  application has stopped
 ```
 
-Because `brunch.io` doesn't support dynamic module loading, we require also establishing a "Lifecycle Scope" based on the top-level module id (this is a path like `views/autocompletedemo/AutoCompleteDemo.jsx`). This must be set before calling any of the phase triggering calls.
+NOTE: NetCreate currently doesn't use the RUN or STOP lifecycle hooks; they are used for realtime simulation apps like STEP.
 
-```js
-// view/dev-unisys/DevUnisys.jsx is the root component
-// and componentDidMount() is officially when the application
-// is ready to start running
+#### IMPLEMENTING PHASES HOOKS
 
-// this is outside of the React root
-// it sets the scope to module.id, and also 
-// executes the INITIALIZE phase
-UNISYS.SystemInitialize( module.id );
+Regular modules can use the `UNISYS.Hook('phasename')` method. React components that need UNISYS support should extend from `UNISYS.Component` and use one of the named hook events (e.g. `this.OnStart()`). Note that a React component does NOT have access to any hooks fired before DOM_READY. 
 
-class MyComponent extends React.Component {
-    [...]    
-    componentDidMount() {
-        // UNISYS anonymous async/await function wrapper
-        (async () => {
-            await UNISYS.EnterApp(); // INITIALIZE, LOADASSETS
-            await UNISYS.SetupRun(); // RESET, CONFIGURE, START
-        })();
-    }
-}
-```
-Note that the UNISYS functions are wrapped in an asynchronous "immediately-executing anonymous function", which is a peculiar requirement for the ES7 async/await feature. This is an advanced topic related to javascript "Promises", which were introduced in ES6.
+Both `UNISYS.Hook()` and `UNISYS.Component.On<HookEvent>()` accept a *listener function* that will be called by the system when that hook fires. The listener function can run immediately OR return a "Promise" for asynchronous operations.
 
-#### IMPLEMENTING PHASES
-
-For all other code that just wants to run code during a particular phase, use the `UNISYS.Hook('phasename')` function. 
+EXAMPLE: RUN IMMEDIATELY
 ```js
 // immediate return example (does not block code)
 UNISYS.Hook('INITIALIZE', function() {
     console.log('returns immediately');
 });
 ```
-In the example above, you just define an anonymous function that will be executed when the `INITIALIZE` phase runs. This handles most cases.
 
-When your code has to WAIT for another operation to finish (say, during a `LOADASSETS` phase when fetching a file over the internet), you can return a Promise object that wraps your asynchronous code in a function. In the example below, the function receives the `resolve()` function that it uses to signal that its operation has completed (in this case, waiting 1000 milliseconds with a `setTimeout()` call)
+EXAMPLE: RETURN PROMISE (ASYNCHRONOUS)
 ```js
 // blocking example (uses Promise)
+// waits 1000 milliseconds before completing, holding-up
+// the INITIALIZE phase
 UNISYS.Hook('INITIALIZE', function () {
     let p = new Promise(function (resolve,reject) {
     setTimeout(
@@ -120,11 +91,11 @@ UNISYS.Hook('INITIALIZE', function () {
     return p;
 }); // Hook('INITIALIZE'...)
 ```
-While it looks complicated, it allows any module implementing a LIFECYCLE phase to "easily" introduce asynchronous operations that prevent further phases from running without writing special-case code. 
+While it looks complicated, it allows any module implementing a LIFECYCLE phase to perform an asynchronous operation and be assured that it finishes before the next phase is entered. Used correctly, this eliminates race conditions and out-of-order code initialization execution.
 
 NOTE: Promises and async/await are confusing topics. You can think of a Promise as a kind of branching queue, with 'resolve' (success) and 'reject' (failure) conditions that are used to advance or stop the queue. The queue is created by creating at least one Promise-wrapped function. If the Promise-wrapped function returns ANOTHER Promise, it adds on to the queue of Promises. If the Promise-wrapped function returns a value (including void), this is the same as `resolve(value)` and the promise is fulfilled (it's a magic assumption). Not all promises need to return a value either, if you are just using it for asynchronous control. 
 
-NOTE: If your function wants to access other variables outside the function declaration, you may need to be aware of closure rules (or use just use an arrow function) to ensure that this data is still accessible when the function is executed; if you notice that you are getting undefined values when your code runs (particularly when using `this`) that is probably what is going on.
+NOTE: If your function wants to access other variables outside the function declaration, you may need to be aware of Javascript's closure rules (or use just use an arrow function) to ensure that this data is still accessible when the function is executed; if you notice that you are getting undefined values when your code runs (particularly when using `this`) that is probably what is going on.
 
 ## GLOBAL STATE
 
@@ -134,15 +105,17 @@ A programmer can organize groups of related properties by namespace, using a set
 
 ``` js
 // set state in 'namespace' by adding new values
-UDATA.SetState( 'namespace', { prop:'value'} );
+UDATA.SetAppState( 'namespace', { prop:'value'} );
 // retrieve the full state object in 'namespace'
-let state = UDATA.State('namespace');
+let state = UDATA.AppState('namespace');
 
 // subscribe/unsubscribe to changes to 'namespace'
 let stateHandler = (stateChangeObj)=>{ /*code*/ };
-UDATA.OnStateChange( 'namespace', stateHandler );
-UDATA.OffStateChange( 'namespace', stateHandler );
+UDATA.OnAppStateChange( 'namespace', stateHandler );
+UDATA.AppStateChangeOff( 'namespace', stateHandler );
 ```
+
+React components that are extended from `UNISYS.Component` has access to `this.OnAppStateChange()`, etc.
 
 ## GLOBAL EVENTS
 
