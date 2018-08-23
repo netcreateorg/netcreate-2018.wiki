@@ -2,13 +2,13 @@
 WORK IN PROGRESS - UPDATED 08/15/2018
 last tested on clean MacOS 10.13.6 (High Sierra) system
 ```
-NetCreate is a webapp that runs on a local area network (LAN). 
+NetCreate is a webapp that runs on a local area network (LAN). The
 
-* You will **install** the code on a server computer (the "appserver", typically a Mac notebook)
+* You will **install** the code on a server computer (the "appserver" running on MacOS)
 * The appserver is **run** using the **Terminal** app by entering command-line instructions.
-* People access the app from client computers using the Chrome browser. They muse be on the same LAN.
+* People access the app from client computers using the Chrome browser. They must be on the same LAN, but can be PC or Mac.
 
-After **initial setup**, you'll need to **run** and occasionally **update** the software from this Github repository (https://github.com/daveseah/netcreate-2018/)
+After **initial setup**, you'll need to **run** and occasionally **update** the software.
 
 ## Installing the Development Environment
 
@@ -20,8 +20,8 @@ If you are installing on a clean system, you will need to install **[`Git`](http
 4. enter `mkdir .nvm; touch .bash_profile` (create necessary files and directory in your user folder)
 5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
 6. enter `cd dev` (switch to your 'dev' folder)
-7. enter `nvm install 9.5` (install the minimum required version of nodeJS)
-8. enter `nvm use 9.5` (tell system to use nodeJS 9.5, which you just installed)
+7. enter `nvm install 10.9` (install our required version of NodeJS)
+8. enter `nvm use 10.9` (tell system to use NodeJS 10.9 for this directory)
 
 This project requires **[`brunch`](http://brunch.io/)**, a command-line build tool for managing code compilation. You'll need to install the brunch tool **once**:
 
@@ -42,7 +42,7 @@ Clone the repo from Github:
 3. enter `git clone https://github.com/daveseah/netcreate-2018.git` (you may be prompted to enter your github user/password)
 4. enter `git checkout dev`
 5. enter `cd netcreate-2018/build`
-6. enter `npm install`
+6. enter `npm ci`
 
 This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on. 
 
@@ -65,7 +65,7 @@ When the dev team releases a code update, you can use **Terminal** to do an upda
 * be sure you are in the right "branch" by entering `git status` (we use `dev` for latest test release)
 * enter `git pull` to update the source code
 * enter `npm run clean` to erase old compiled files "just in case"
-* Enter `npm install` in case there are new libraries added
+* Enter `npm ci` in case there are new libraries added
 * Enter `npm run dev` to run the project
 
 NOTE: If you have **modified the source code** you will see a warning about losing changes. To do the `git pull` command, you will have to do one of the following first:
