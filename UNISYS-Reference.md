@@ -1,5 +1,9 @@
 ## WHAT IS UNISYS
 
+**NOTE 2018 AUG 26** 
+This documentation is out of date with regards to REACT.Component, LIFECYCLE startup order, expanded Local/Network messaging, and State handling for object/array properties.
+- - -
+
 UNISYS is the name of our modular application data+communications library. It implements message-based lifecycle, event, and state management for web apps. It was designed to make communication between different module types (i.e. REACT and D3) and hierarchically nested components (REACT child components) as direct as possible while still imposing a logical structure that can be extended across a network.
 
 ## UNISYS CONCEPTS
