@@ -4,3 +4,20 @@ Currently we have:
 
 * [Installation Guide](/daveseah/netcreate-2018/wiki/Installation-Guide) is work-in-progress "how to install and run the project".
 * [Decision Log](/daveseah/netcreate-2018/wiki/Decision-Log) describes, at a high level, the reasons behind our technical decisions because this is interesting stuff to share with other generalist programmers who are learning Javascript web app development.
+
+
+## Branch Management Notes
+
+IU tweaks should be made in the `iu-tweak` branch.  Feature development is handled in a similar manner.  In this way the main `dev` branch should always be operational.  Ben or Dave will be responsible for reviewing and merging the iu-tweaks back into the main `dev` branch.
+
+In general, this is how it should work:
+
+1. Check out the `iu-tweak` branch.
+2. Merge the current `dev` branch into `iu-tweak`.  (In many cases this won't be necessary if `iu-tweak` is up to date).
+3. Make your changes.
+4. Commit your changes to the `iu-tweak` branch, labeling your commit message with your initials, e.g.
+```
+kc: Remove 'id' field from Edge Table
+```
+6. Push your changes to the remote server.
+7. Ben or Dave will review the changes and merge into dev.
