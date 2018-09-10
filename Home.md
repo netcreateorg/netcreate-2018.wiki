@@ -8,6 +8,10 @@ Currently we have:
 
 ## Branch Management Notes
 
+In general, the `dev` branch should always be a relatively stable running version good enough for QA. Any bleeding edge features are added in separate branches off of `dev` and merged back in when they are stable. 
+
+The `master` branch should be production-ready, but will usually not have the latest features.  In general, this is what should be deployed in the classroom, though sometimes hotfixes might end up in the `dev` branch.  Stable versions will be tagged with a version number, e.g. `1.0.1`.
+
 IU tweaks should be made in the `iu-tweak` branch.  Feature development is handled in a similar manner.  In this way the main `dev` branch should always be operational.  Ben or Dave will be responsible for reviewing and merging the iu-tweaks back into the main `dev` branch.
 
 In general, this is how it should work:
