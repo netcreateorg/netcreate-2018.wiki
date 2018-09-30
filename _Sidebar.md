@@ -2,6 +2,7 @@ PROJECT INFO
 
 * [Home](/daveseah/netcreate-2018/wiki)
 * [Installation Guide](/daveseah/netcreate-2018/wiki/Installation-Guide)
+* [Release Notes](/daveseah/netcreate-2018/wiki/Release-Notes)
 * [Decision Log](/daveseah/netcreate-2018/wiki/Decision-Log)
 
 TECH DESIGN
