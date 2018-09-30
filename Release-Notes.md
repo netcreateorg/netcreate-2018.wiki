@@ -8,7 +8,7 @@ Date Released: 9/30/2018
 
 Released for the October 1, 2018 study with Ptolemy's Alexander the Great.
 
-New Features:
+## New Features:
 
 * **Template system** -- Define and load node types and edge types and colors via a template `.json` file.
 
@@ -22,10 +22,11 @@ New Features:
 
 * **Deep State** -- Data is now stored in a centralized database on the server.  Network IDs are now unique.
 
-Future Features:
+## Future Features:
 
 * **Node Edit Locking** -- Nodes are not yet locked out when someone is editing them.  If two people edit a node at the same time, their changes will clobber each other.
 
+---
 
 # Version 0.1.0
 
@@ -33,7 +34,7 @@ Date Released: 8/28/2018
 
 First major release of the tool for internal testing.
 
-Main Features:
+## Main Features:
 
 * **Network Graph View** -- Network graph view rendered via D3 that supports zooming and panning.  Nodes may be selected directly by clicking.  Nodes may also be dragged to view relationships.
 
