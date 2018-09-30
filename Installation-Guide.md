@@ -1,45 +1,80 @@
 ```
-WORK IN PROGRESS - LAST UPDATED 12/19/2018
-Current dev system is MacOS 10.12.x (Sierra)
+WORK IN PROGRESS - UPDATED 08/15/2018
+last tested on clean MacOS 10.13.6 (High Sierra) system
 ```
+NetCreate is a webapp that runs on a local area network (LAN). The
 
-#### 1. Install the Development Environment
+* You will **install** the code on a server computer (the "appserver" running on MacOS)
+* The appserver is **run** using the **Terminal** app by entering command-line instructions.
+* People access the app from client computers using the Chrome browser. They must be on the same LAN, but can be PC or Mac.
 
-Prerequisites: **Git** and **Node**. 
+After **initial setup**, you'll need to **run** and occasionally **update** the software.
 
-Git will be available if you've installed [XCode Command Line Tools](https://developer.apple.com/xcode/). You might be able to install the command line tools by going to the terminal and typing `xcode-select --install`, but I'm not sure if xcode already has to be installed.
+## Installing the Development Environment
 
-For Node, I'm **recommending using Node Version Manager (NVM)**, which can be installed after you've installed XCode Command Line Tools *and* have accepted the agreement. Here are [instructions for installing NVM](https://github.com/creationix/nvm#installation).
+If you are installing on a clean system, you will need to install **[`Git`](https://git-scm.com/)** and **[`Node`](https://nodejs.org/en/)** (as managed by **[`nvm`](https://github.com/creationix/nvm/#installation)**). 
 
-We're using Node version 9.5.x. To install this using NVM:
-```
-nvm install 9.5
-nvm use 9.5
-```
+1. open **Terminal** app
+2. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
+3. enter `xcode-select --install` (accept dialog box, then wait for completion)
+4. enter `mkdir .nvm; touch .bash_profile` (create necessary files and directory in your user folder)
+5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
+6. enter `cd dev` (switch to your 'dev' folder)
+7. enter `nvm install 10.9` (install our required version of NodeJS)
+8. enter `nvm use 10.9` (tell system to use NodeJS 10.9 for this directory)
+10. enter `nvm default 10.9` so nvm remembers your choice for every session
 
-This project uses **[`brunch`](http://brunch.io/)** for managing the Javascript code compiling and application server. Once you have installed `nvm` and are using the right version of Node. You'll need to install the global version once as follows:
-```
-npm install -g brunch
-```
+This project requires **[`brunch`](http://brunch.io/)**, a command-line build tool for managing code compilation. You'll need to install the brunch tool **once**:
 
-#### 2. Grabbing the Source Code
+* enter `npm install -g brunch`
 
-Next, find a place on your hard drive to store the project. I used `~/dev` for storing all my javascript projects. Then clone the repo from Github:
-```
-cd ~/dev
-git clone https://github.com/daveseah/netcreate-2018.git 
-```
-The above creates a folder in `dev` called `netcreate-2018`. Next jump into the folder and execute the following commands in terminal:
-```
-cd netcreate-2018/build
-npm install
-```
-This should load all the dependencies from the Internet. After the updates have completed, you should be able to run the project by going the `build` directory and typing the following command:
-```
-npm run dev
-```
-This will compile the project and start the application server. Open a browser and go to `localhost:3000` and you should see the app run.
+Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the installation process and other useful dev tools. Or just contact Dave or Ben.
 
-#### 3. Updating the Code
+## Download and Run the Source Code
 
-Periodically you might update your repo by doing a git pull through SourceTree. Make sure you run `npm install` afterwards, as it's quite likely that there are new dependencies in the libraries if it's been a while since your last pull.
+### First-Time Source Code Installation
+
+In Terminal change your working directory to where you will be keeping the NetCreate code. I use `~/dev` here as the example. 
+
+Clone the repo from Github:
+
+1. open **Terminal** app
+2. enter `cd ~/dev`
+3. enter `git clone https://github.com/daveseah/netcreate-2018.git` (you may be prompted to enter your github user/password)
+4. enter `git checkout dev`
+5. enter `cd netcreate-2018/build`
+6. enter `npm ci`
+
+This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on. 
+
+### Running NetCreate
+
+To run the project from the `build` directory.
+
+* open **Terminal** and `cd` to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`
+* enter `npm run dev` (compile and run the project)
+* open Chrome on the same computer and browse to **localhost:3000**
+* optionally open Chrome on another computer on the same LAN and browser to the "client" address shown on the terminal output (you may need to scroll up to see it)
+
+**Reporting Problems:** For status messages, both Terminal and the Chrome Javascript console will emit information that may be helpful. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
+
+## Updating the Source Code
+
+When the dev team releases a code update, you can use **Terminal** to do an update:
+
+* open **Terminal** and `cd` to the project `build` directory.
+* be sure you are in the right "branch" by entering `git status` (we use `dev` for latest test release)
+* enter `git pull` to update the source code
+* enter `npm run clean` to erase old compiled files "just in case"
+* Enter `npm ci` in case there are new libraries added
+* Enter `npm run dev` to run the project
+
+NOTE: If you have **modified the source code** you will see a warning about losing changes. To do the `git pull` command, you will have to do one of the following first:
+
+* `git stash push` to keep changes you've made
+* `git reset --hard HEAD` to delete changes FOREVER
+
+NOTE: You can also do the `git pull` through the **SourceTree** app, which provides a GUI that is a little easier to use than the command line. This is what we actually for our day-to-day.
+
+You should be able follow the RUN instructions at this point.
+

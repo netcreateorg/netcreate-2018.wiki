@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "/Users/sri/Dev/netcreate-2018/build/app/unisys"
+		}
+	],
+	"settings": {
+		"editor.renderWhitespace":"all"
+	}
+}
