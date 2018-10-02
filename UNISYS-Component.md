@@ -25,7 +25,19 @@ Our apps use REACT for the AppShell, which is not user-changeable. Our apps are 
 
 * UNISYS renders the View (e.g. `NetCreate.jsx`) through a `ReactDOM.render()` call to draw the system. After that, `the DOM_READY`, `RESET`, `START` and `APP_READY` phases execute in UNISYS modules. 
 
-Your React components have access to these phases through new methods `OnDOMReady(callback)`, `OnReset(callback)`, `OnStart(callback)`, `OnAppReady(callback)` and `OnRun(callback).` You can use these hook replacements to know when to access other React component UNISYS state or message services, since they will have all been initialized by the time OnStart() fires.
+React components that are made from `UNISYS.Component` have access ONLY to the phases that run after `CONFIGURE`:
 
-Put your component into the default state by subscribing to `OnReset()`, and get it ready to run when `OnStart()` is fired. `OnAppReady()` will fire when UNISYS needs the app to register any information to the network before it will receive net messages, and finally `OnRun()` will fire when it's time to RUN.
+* `OnDOMReady(callback)` - React View (e.g. NetCreate.jsx) has completedly rendered
+* `OnReset(callback)`- Good place to set up component to run
+* `OnStart(callback)` - UNISYS is starting up, so get ready
+* `OnAppReady(callback)` - UNISYS has registered to the network, so NetCalls are available
+* `OnRun(callback).` - UNISYS has started running
+
+You can use these hook replacements to know when to access other React component UNISYS state or message services:
+
+* If you need to talk to another component, they should all have been initialized by the time `OnStart()` fires.
+* Put your component into the default state through `OnReset()`
+* Get component ready to run when `OnStart()` is fired. 
+* Use `OnAppReady()` to know the earliest time you can make a NetCall.
+* Use `OnRun()` when you want to be sure the entire system is completely initialized
 
