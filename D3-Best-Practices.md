@@ -37,12 +37,12 @@ SelModNew	selectAll (subSelector) - return all match in current sel
 // selection modifiers 
 SelModNew   filter (match) - return matching elements selection
 
-SelCurrent  data (value, key) - 
-			datum (value)
+SelCurrent  data (value, key) - key is identity function. value can also be function
+			datum (value) - get or set data without computing join (?)
 
 			enter () - return selection set of new data nodes
 			exit () - return selection set of removed data nodes
-			merge (selection$$1) 
+			merge (selection$$1) - apply both update/add (to removed a duplication)
 
 SelModNew   append (name) - 
 SelModNew   insert (name, before)
@@ -77,6 +77,162 @@ SelCurrent  lower ()
 			dispatch (type, params)
 
 			interrupt (name)
-
 ```
 
+## Annoted Example (from d3-simplenetgraph)
+
+### (1) Create an SVG Canvas
+
+```js
+  let svg = d3.select(rootElement).append('svg');
+  svg
+    .attr('width', "100%")            // overrride m_width so SVG is wide
+    .attr('height',m_height)
+    .on("click", ( e, event ) => {
+        console.log('clicked');
+    })
+```
+
+### (2)
+
+```js
+    let zoomWrapper = svg.append('g').attr("class","zoomer");
+    let sim = d3.forceSimulation(); 
+
+    // initialize forces
+    sim 
+        .force("link",    d3.forceLink())
+        .force("charge",  d3.forceManyBody())
+        .force("collide", d3.forceCollide())
+        .force("center",  d3.forceCenter())
+        .force("forceX",  d3.forceX())
+        .force("forceY",  d3.forceY())
+        .on("tick", this._Tick)
+
+    // update forces
+    sim
+        .force("link", d3.forceLink()
+            .id((d) => {return d.id})
+            .distance( (d)=>{return m_forceProperties.link.distance * (1/d.size) } )
+            .iterations(m_forceProperties.link.iterations))
+        .force("charge", d3.forceManyBody()
+            .strength( (d)=>{return d.size/6 * m_forceProperties.charge.strength * m_forceProperties.charge.enabled} )
+            .distanceMin(m_forceProperties.charge.distanceMin)
+            .distanceMax(m_forceProperties.charge.distanceMax))
+        .force("collide", d3.forceCollide()
+            .strength(m_forceProperties.collide.strength * m_forceProperties.collide.enabled)
+            .radius((d) => {return d.size/m_forceProperties.collide.radius;})
+            .iterations(m_forceProperties.collide.iterations))
+        .force("center", d3.forceCenter()
+            .x(m_width * m_forceProperties.center.x)
+            .y(m_height * m_forceProperties.center.y))
+        .force("forceX", d3.forceX()
+            .strength(m_forceProperties.forceX.strength * m_forceProperties.forceX.enabled)
+            .x(m_width * m_forceProperties.forceX.x))
+        .force("forceY", d3.forceY()
+            .strength(m_forceProperties.forceY.strength * m_forceProperties.forceY.enabled)
+            .y(m_height * m_forceProperties.forceY.y))
+
+
+    // start simulation (or restart it rather)
+    this.simulation.alpha(1).restart()
+
+    let nodeElements = zoomWrapper.selectAll(".node")
+        .data(this.data.nodes, (d) => { return d.id });
+        // fn returns the calculated key for the data object
+
+    let linkElements = zoomWrapper.selectAll(".edge")
+        .data(this.data.edges, (d) => { return d.id }); 
+        // fn returns the calculated key for the data object
+
+    let elementG = nodeElements.enter()
+        .append("g")
+            .classed('node',true);
+
+    elementG
+        .call(d3.drag()
+          .on("start", (d) => { this._Dragstarted(d, this) })
+          .on("drag",  this._Dragged)
+          .on("end",   (d) => { this._Dragended(d, this) }))
+          .on("click",   (d) => {
+            d3.event.stopPropagation();
+           });
+
+      // enter node: also append 'circle' element of a calculated size
+      elementG
+        .append("circle")
+          .attr("r",
+            (d) => {
+              let count = 1
+              this.data.edges.map( (l) => { l.source == d.id || l.target == d.id ? count++ : 0 } )
+              d.weight = count
+              // save the calculated size
+              d.size = count
+              return this.defaultSize * d.weight
+          })
+          .attr("fill", (d) => { return d.color ? d.color : this.defaultColor; });
+
+      // enter node: also append 'text' element
+      elementG
+        .append("text")
+          .classed('noselect', true)
+          .attr("font-size", 10)
+          .attr("dx", 8)
+          .attr("dy", ".15em")
+          .text((d) => { return d.label });
+
+      // enter node: also append a 'title' tag
+      elementG
+        .append("title") // node tooltip
+          .text((d) => { return d.label; });
+
+
+      // UPDATE circles in each node for all nodes
+      nodeElements.merge(nodeElements)
+        .selectAll("circle")
+          .attr("stroke",       (d) => { if (d.selected) return d.selected; })
+          .attr("stroke-width", (d) => { if (d.selected) return '5px'; })
+          .attr("r",
+            (d) => {
+              let count = 1
+              this.data.edges.map( (l)=>{ l.source.id == d.id || l.target.id == d.id ? count++ : 0 } )
+              d.weight = count
+              return this.defaultSize * d.weight
+          });
+
+      // UPDATE text in each node for all nodes
+      // (technically this could have proceeded from the previous operation,
+      // but this makes it a little easier to findthe text-specific code as
+      // a block
+      nodeElements.merge(nodeElements)
+        .selectAll("text")
+          .attr("color",        (d) => { if (d.selected) return d.selected; })
+          .attr("font-weight",  (d) => { if (d.selected) return 'bold'; })
+          .text((d) => { return d.label });  // in case text is updated
+
+      // TELL D3 what to do when a data node goes away
+      nodeElements.exit().remove()
+
+      // NOW TELL D3 HOW TO HANDLE NEW EDGE DATA
+      // .insert will add an svg `line` before the objects classed `.node`
+      linkElements.enter()
+        .insert("line",".node")
+          .classed('edge', true)
+        .on("click",   (d) => {
+            if (DBG) console.log('clicked on',d.label,d.id)
+            this.edgeClickFn( d ) })
+
+      linkElements.merge(linkElements)
+        .classed("selected",  (d) => { return d.selected })
+
+      linkElements.exit().remove()
+
+      // UPDATE ANIMATED SIMULATION
+      // this is a plugin
+      this.simulation.nodes(this.data.nodes)
+      this.simulation.force("link").links(this.data.edges)
+
+
+
+
+``` 
