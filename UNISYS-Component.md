@@ -17,7 +17,7 @@ UNISYS is the controller of the webapp lifecycle, responsible from initial load 
 
 Our apps use REACT for the AppShell, which is not user-changeable. Our apps are called "Views" and are rendered inside the AppShell.
 
-*( The root REACT view is defined in `init-appshell.jsx` is managed by UNISYS such that `ReactDOM.render()` executes *after* `INITIALIZE`, `LOADASSETS`, and `CONFIGURE` phases have completed.
+* The root REACT view is defined in `init-appshell.jsx` is managed by UNISYS such that `ReactDOM.render()` executes *after* `INITIALIZE`, `LOADASSETS`, and `CONFIGURE` phases have completed.
 
 * Views (e.g. `NetCreate.jsx`) render inside of the AppShell, and is what we think of when we say "app" within our system.
 
