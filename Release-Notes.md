@@ -1,5 +1,30 @@
-# Release Notes
+# Version 1.0.1
 
+Date Released: 10/2/2018
+
+Released for the second day (Oct 3) of the October 1, 2018 study with Ptolemy's Alexander the Great.
+
+## New Features:
+
+* **Improved Template system** -- The template system can now define five aspects of the node and edge forms:
+
+1. The form field *label*, e.g. "Notes" or "Signifcance"
+2. The `type` *options* for both nodes and edges, e.g. "Person", 'Group", etc.
+3. The *color* of the node type, e.g. red for "Person"
+4. Whether the field should be shown or *hidden* on both the Node Panel and the Node Table and Edge Table views.
+5. The *order* of the options fields are defined by the order they appear in the template.
+
+* **Modified Fields** -- 
+  * "Notes" has been renamed "Significance"
+  * "Info" has been removed.
+  * "Citation" has been moved ahead of "Significance"
+
+## Bug Fixes:
+
+* Group ID information has now been restored in the research logs.
+
+
+---
 
 
 # Version 1.0.0
