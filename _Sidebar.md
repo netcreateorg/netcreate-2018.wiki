@@ -2,6 +2,7 @@ PROJECT INFO
 
 * [Home](/daveseah/netcreate-2018/wiki)
 * [Installation Guide](/daveseah/netcreate-2018/wiki/Installation-Guide)
+* [Release Notes](/daveseah/netcreate-2018/wiki/Release-Notes)
 * [Documentation ToDo](/daveseah/netcreate-2018/Documentation-ToDo)
 * [Decision Log](/daveseah/netcreate-2018/wiki/Decision-Log)
 * [Useful Reading](/daveseah/netcreate-2018/wiki/Informative-Reads)
