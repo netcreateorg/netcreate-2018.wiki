@@ -1,6 +1,7 @@
 ```
 WORK IN PROGRESS - UPDATED 08/15/2018
-last tested on clean MacOS 10.13.6 (High Sierra) system
+tested on clean MacOS 10.13.6 (High Sierra) system
+tested on clean Windows 10 Pro (version 1803 build 17134.345) running WLS Ubuntu
 ```
 NetCreate is a webapp that runs on a local area network (LAN). The
 
