@@ -19,7 +19,7 @@ In brief, this is how it should work:
 2. **Merge** the current `dev` branch into `iu-tweak`. (this won't be necessary if `iu-tweak` is already up-to-date with `dev`).
 3. MAKE YOUR CHANGES
 4. **Commit** your changes to the `iu-tweak` branch, labeling your commit message with your initials, e.g. `kc: Remove 'id' field from Edge Table`
-5. **Push** your `iu-tweak` branch back up to GitHub, which updates it and makes your changes visible to everyone. 
+5. **Push** your changed `iu-tweak` branch back up to GitHub, which makes your changes visible to everyone. 
 6. Ben or Dave can then review your changes and merge into dev.
 
 Here is a [more detailed version](/daveseah/netcreate-2018/wiki/Github) with some Git background theory and a video.
