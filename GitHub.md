@@ -1,4 +1,8 @@
-## Contributing Code Changes
+[XKCD](https://xkcd.com/1597/) describes how a lot of people (and internet tutorials) apply Git to their workflow.
+
+[[https://slack-imgs.com/?c=1&url=https%3A%2F%2Fimgs.xkcd.com%2Fcomics%2Fgit.png]]
+
+Here are our evolving notes on Git and how we currently understand it. It's a work in progress. If you learn through understanding models instead of recipes, this article is for you.
 
 ### Essential Git Theory
 
