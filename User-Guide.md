@@ -1,14 +1,59 @@
+# Starting the App
+
+1. open Terminal and cd to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`)
+2. `./nc.js --dataset=projectname` (e.g. `--dataset=tacitus`)
+3. point your browser at `http://localhost:3000`
+
+The `nc.js` script will set up the app to load the project called `tacitus` and start the server.
+
+The script expects your database file and template file to have the same name. And it expects to find them in the `build/runtime` folder.  So if you have some existing projects, e.g. `tacitus`, then you'll want to set up the `build/runtime` folder like this:
+
+```
+/build/runtime/tacitus.loki
+/build/runtime/tacitus.template
+```
+
+If no database or template is found, it will create a new one with that name.
+
+If you want to back up your data, back up the files in `build/runtime`.
+
+See [Pull Request #67](https://github.com/daveseah/netcreate-2018/pull/67) for more information.
+
+
+# Standalone Mode
+
+To save the data from the last run to publish on a standalone read-only web server:
+
+1. open Terminal and cd to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`)
+2. load and run the database you want to publish, e.g. `./nc.js --dataset=tacitus`
+3. Hit `Ctrl-C` to quite the app.
+4. type `npm run package` to generate the standalone files.
+5. copy the files in `build/public` to your web server.
+6. point your browser to the web server to view the data.
+
+See [Pull Request #46](https://github.com/daveseah/netcreate-2018/pull/46) for more information.
+
+
 # Using Templates
 
-The template system can now define five aspects of the node and edge forms:
+The template system can now define 8 aspects of the node and edge forms:
 
 1. The form field *label*, e.g. "Notes" or "Signifcance"
 2. The `type` *options* for both nodes and edges, e.g. "Person", 'Group", etc.
 3. The *color* of the node type, e.g. red for "Person"
 4. Whether the field should be shown or *hidden* on both the Node Panel and the Node Table and Edge Table views.
 5. The *order* of the options fields are defined by the order they appear in the template.
+6. The duplicate node warning message "You’re entering a duplicate node.  Do you want to View the Existing node, or Continue creating?"
+7. The source node is locked warning message "This node is currently being edited by someone else, please try again later."
+8. The edge is locked warning message "This edge is currently being edited by someone else, please try again later."
+         
 
-## Labels
+### Default Template
+
+New projects are started using the default template.  You can modify the default template at `build/app/assets/templates/_default.template`.  Be sure to commit any modifications you want to make permanent.
+
+
+### Labels
 
 Set the `label` parameter of the field to define custom labels for the form.  (Note the node field `label` itself has a `label` field).
 
@@ -21,7 +66,7 @@ e.g.
              },
 ```
 
-## Node/Edge Types
+### Node/Edge Types
 
 Node type options and Edge type options are defined as an array.  Each type can have as many options as you want.
 
@@ -56,7 +101,7 @@ e.g.
               }
 ```
 
-## Hiding Fields
+### Hiding Fields
 
 Set the `hidden` parameter of the field to `true` to hide the form element.  The default is `false`.
 
@@ -70,6 +115,6 @@ e.g. this will hide the "info" field:
 ```
 
 
-## Tips
+### Tips
 
 If you edit the template, always check the web console as you load the app to make sure there aren't any errors.  The system should report errors in the template.
