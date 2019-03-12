@@ -53,7 +53,7 @@ This should load all the dependencies from the Internet. It may take several min
 To run the project from the `build` directory.
 
 * open **Terminal** and `cd` to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`
-* enter `npm run dev` (compile and run the project)
+* enter `npm run dev` (compile and run the project), or optionally, you can use `./nc.js --dataset=projectname` to automatically create/load a specific database and template file. See the [User Guide](/daveseah/netcreate-2018/wiki/User-Guide) for more information.
 * open Chrome on the same computer and browse to **localhost:3000**
 * optionally open Chrome on another computer on the same LAN and browser to the "client" address shown on the terminal output (you may need to scroll up to see it)
 
@@ -78,4 +78,3 @@ NOTE: If you have **modified the source code** you will see a warning about losi
 NOTE: You can also do the `git pull` through the **SourceTree** app, which provides a GUI that is a little easier to use than the command line. This is what we actually for our day-to-day.
 
 You should be able follow the RUN instructions at this point.
-
