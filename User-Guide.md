@@ -28,7 +28,7 @@ To generate access tokens:
 3. Type `ncMakeTokens('class','project',30)` -- where `class ` is a short designation of class name, `project` is any project name, and 30 is the number of tokens you want to generate. e.g. `ncMakeTokens('hist101','tacitus',50)`
 4. Copy the list of tokens output in the console and hand them out to students. 
 
-See #32 for more information.
+See [Pull Request #32](https://github.com/daveseah/netcreate-2018/pull/32) for more information.
 
 # Standalone Mode
 
