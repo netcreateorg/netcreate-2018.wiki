@@ -27,7 +27,9 @@ If you are installing on a clean system, you will need to install **[`Git`](http
 
 This project requires **[`brunch`](http://brunch.io/)**, a command-line build tool for managing code compilation. You'll need to install the brunch tool **once**:
 
-* enter `npm install -g brunch`
+* enter `npm install -g brunch@^2.0.0`
+
+*Note for 2020: NetCreate uses Brunch v2, so we load the latest version 2 in the line above. Version 3 appears to be incompatible.*
 
 Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the installation process and other useful dev tools. Or just contact Dave or Ben.
 
