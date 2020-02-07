@@ -16,8 +16,8 @@ After **initial setup**, you'll need to **run** and occasionally **update** the 
 If you are installing on a clean system, you will need to install **[`Git`](https://git-scm.com/)** and **[`Node`](https://nodejs.org/en/)** (as managed by **[`nvm`](https://github.com/creationix/nvm/#installation)**). 
 
 1. open **Terminal** app
-2. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
-3. enter `xcode-select --install` (accept dialog box, then wait for completion)
+2. enter `xcode-select --install` (a dialog appears. accept dialog box. wait for completion before next step.)
+3. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
 4. enter `mkdir .nvm; touch .bash_profile` (create necessary files and directory in your user folder)
 5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
 6. enter `cd dev` (switch to your 'dev' folder)
@@ -27,9 +27,7 @@ If you are installing on a clean system, you will need to install **[`Git`](http
 
 This project requires **[`brunch`](http://brunch.io/)**, a command-line build tool for managing code compilation. You'll need to install the brunch tool **once**:
 
-* enter `npm install -g brunch@^2.0.0`
-
-*Note for 2020: NetCreate uses Brunch v2, so we load the latest version 2 in the line above. Version 3 appears to be incompatible.*
+* enter `npm install -g brunch@^2.0.0` (NetCreate uses Brunch v2, so we specify the latest version 2.x.x here. Brunch 3.x.x is not compatible.)
 
 Here are the [supplemental notes](Installation-Notes-(Supplemental)) on the installation process and other useful dev tools. Or just contact Dave or Ben.
 
@@ -43,7 +41,7 @@ Clone the repo from Github:
 
 1. open **Terminal** app
 2. enter `cd ~/dev`
-3. enter `git clone https://github.com/daveseah/netcreate-2018.git` (you may be prompted to enter your github user/password)
+3. enter `git clone https://github.com/netcreateorg/netcreate-2018.git` (you may be prompted to enter your github user/password)
 4. enter `git checkout dev`
 5. enter `cd netcreate-2018/build`
 6. enter `npm ci`
