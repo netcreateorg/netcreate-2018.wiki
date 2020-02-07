@@ -16,9 +16,10 @@ After **initial setup**, you'll need to **run** and occasionally **update** the 
 If you are installing on a clean system, you will need to install **[`Git`](https://git-scm.com/)** and **[`Node`](https://nodejs.org/en/)** (as managed by **[`nvm`](https://github.com/creationix/nvm/#installation)**). 
 
 1. open **Terminal** app
-2. enter `xcode-select --install` (a dialog appears. accept dialog box. wait for completion before next step.)
+2. enter `xcode-select --install` (accept dialog box, then wait for install to complete)
 3. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
-4. enter `mkdir .nvm; touch .bash_profile` (create necessary files and directory in your user folder)
+4. enter `touch .zshrc` (if you are running macos earlier than Catalina, use `touch .bash_profile` instead)
+4. enter `mkdir .nvm` (creates important folder for next step)
 5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
 6. enter `cd dev` (switch to your 'dev' folder)
 7. enter `nvm install 10.9` (install our required version of NodeJS)
