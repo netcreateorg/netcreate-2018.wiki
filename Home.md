@@ -26,7 +26,7 @@ Trello can still be useful for some task management, but ideally anything with c
 
 
 
-### 2. Assign yourself to any Issue you're working
+### 2. Assign yourself to any Issue you're working on
 
 Anyone working on the issue should assign themselves to it. This will prevent other folks from working on the same thing.
 
