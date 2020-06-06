@@ -49,9 +49,9 @@ See [Pull Request #46](https://github.com/daveseah/netcreate-2018/pull/46) for m
 
 [bb7b12c](https://github.com/netcreateorg/netcreate-2018/commit/bb7b12cf8b9e751e49270ad5214bfb65562d95f0) introduced a hack for loading arbitrary databases.
 
-To target a specific database, copy the data/___.json files to the server
-
-And add `?dataset=name` to the url (before the #)
+To target a specific database:
+1. Copy the data/___.json files to the server
+2. And add `?dataset=name` to the url (before the #)
 
 For example: `http://netcreate.org/SampleNetworks/Package/#/`
 
