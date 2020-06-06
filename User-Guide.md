@@ -32,6 +32,8 @@ See [Pull Request #32](https://github.com/daveseah/netcreate-2018/pull/32) for m
 
 # Standalone Mode
 
+### Saving Data for Standalone Mode
+
 To save the data from the last run to publish on a standalone read-only web server:
 
 1. open Terminal and cd to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`)
@@ -42,6 +44,18 @@ To save the data from the last run to publish on a standalone read-only web serv
 6. point your browser to the web server to view the data.
 
 See [Pull Request #46](https://github.com/daveseah/netcreate-2018/pull/46) for more information.
+
+### Loading Data in Standalone Mode
+
+[bb7b12c](https://github.com/netcreateorg/netcreate-2018/commit/bb7b12cf8b9e751e49270ad5214bfb65562d95f0) introduced a hack for loading arbitrary databases.
+
+To target a specific database, copy the data/___.json files to the server
+
+And add `?dataset=name` to the url (before the #)
+
+For example: `http://netcreate.org/SampleNetworks/Package/#/`
+
+Becomes: `http://netcreate.org/SampleNetworks/Package/?dataset=2020-02-06_Tacitus#/`
 
 
 # Using Templates
