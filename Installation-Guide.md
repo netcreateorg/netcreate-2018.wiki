@@ -1,4 +1,7 @@
 ```
+WORK IN PROGRESS - UPDATED 07/29/2020
+tested on macOS 10.15.5 (Catalina) system / Node 10.22
+
 WORK IN PROGRESS - UPDATED 08/15/2018
 tested on clean MacOS 10.13.6 (High Sierra) system
 tested on clean Windows 10 Pro (version 1803 build 17134.345) running WLS Ubuntu
@@ -22,9 +25,9 @@ If you are installing on a clean system, you will need to install **[`Git`](http
 4. enter `mkdir .nvm` (creates important folder for next step)
 5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
 6. enter `cd dev` (switch to your 'dev' folder)
-7. enter `nvm install 10.9` (install our required version of NodeJS)
-8. enter `nvm use 10.9` (tell system to use NodeJS 10.9 for this directory)
-10. enter `nvm default 10.9` so nvm remembers your choice for every session
+7. enter `nvm install 10.22` (install our required version of NodeJS)
+8. enter `nvm use 10.22` (tell system to use NodeJS 10.22 for this directory)
+10. enter `nvm default 10.22` so nvm remembers your choice for every session
 
 This project requires **[`brunch`](http://brunch.io/)**, a command-line build tool for managing code compilation. You'll need to install the brunch tool **once**:
 
