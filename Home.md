@@ -62,3 +62,16 @@ Pull Requests are recommended because:
 
 * They encourage you to document the feature you are adding.
 * They provide a natural public place for discussion and review of a series of commits
+
+
+### 7. Use `npm ci` -- Do NOT commit `package-lock.json`.
+
+Three important points here:
+
+1. Use `npm ci` -- In general, when packages are added to the system by other developers, you would run `npm ci` to update your packages.  `npm ci` reads these dependencies from `package-lock.json`.  Use `npm ci` and NOT `npm install`.
+
+2. Never run `npm install` unless you've added a new npm package yourself, or you've been explicitly told to.  
+`npm install` will update dependencies, changing `package-lock.json` and potentially change module versions and dependency stability.
+
+3. Never commit `package-lock.json` unless you've added a new npm package yourself and know what you're doing.  `package-lock.json` is intended to lock down our dependency tree and provide stability for the system.  It should only rarely be changed.
+
