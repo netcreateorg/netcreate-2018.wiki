@@ -60,7 +60,14 @@ Becomes: `http://netcreate.org/SampleNetworks/Package/?dataset=2020-02-06_Tacitu
 
 # Using Templates
 
-The template system can now define 8 aspects of the node and edge forms:
+Use the template to set:
+
+* The name of the database to be displayed in the (?) popup
+* A short description of the database to be displayed in the (?) popup
+* Whether a user needs to login to view the graph.  To hide the graph until the user is logged in, set `requireLogin` to true.  If `requireLogin` is missing or `false` (default), then the graph is always visible.
+
+
+You can define 8 aspects of the node and edge forms:
 
 1. The form field *label*, e.g. "Notes" or "Signifcance"
 2. The `type` *options* for both nodes and edges, e.g. "Person", 'Group", etc.
