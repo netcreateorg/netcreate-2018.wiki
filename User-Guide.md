@@ -141,4 +141,6 @@ e.g. this will hide the "info" field:
 
 ### Tips
 
-If you edit the template, always check the web console as you load the app to make sure there aren't any errors.  The system should report errors in the template.
+* If you edit the template, always check the web console as you load the app to make sure there aren't any errors.  The system should report errors in the template.
+
+* To load an edited template, you need to restart the app.
