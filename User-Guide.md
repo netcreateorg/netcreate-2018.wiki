@@ -30,6 +30,10 @@ To generate access tokens:
 
 See [Pull Request #32](https://github.com/daveseah/netcreate-2018/pull/32) for more information.
 
+# Admin Mode
+
+Only admins are allowed to delete nodes.  To log in as an admin user, you must either be on localhost, e.g. ip = `127.0.0.1` or add `?admin=true` to the url.
+
 # Standalone Mode
 
 ### Saving Data for Standalone Mode
