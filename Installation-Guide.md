@@ -63,6 +63,13 @@ To run the project from the `build` directory.
 
 **Reporting Problems:** For status messages, both Terminal and the Chrome Javascript console will emit information that may be helpful. If you **encounter a problem**, please grab a **screenshot of the problem** that shows the problem with the Terminal and console information and contact us.
 
+### Advanced Options
+
+#### Heartbeat
+
+Both the server and client sides will listen for a hearbeat from each other every 10 seconds (default).  You can change this value by editing `build/app/unisys/common-defs.js` line 13: `DEFS.SERVER_HEARTBEAT_INTERVAL = 10000;`  For example, to set it to 3 seconds, change the line to `DEFS.SERVER_HEARTBEAT_INTERVAL = 3000;`
+
+
 ## Updating the Source Code
 
 When the dev team releases a code update, you can use **Terminal** to do an update:
