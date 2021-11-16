@@ -1,25 +1,25 @@
 PROJECT INFO
 
-- [Home](/daveseah/netcreate-2018/wiki)
-- [**Installation Guide**](/daveseah/netcreate-2018/wiki/Installation-Guide)
-- [Release Notes](/daveseah/netcreate-2018/wiki/Release-Notes)
-- [**User Guide**](/daveseah/netcreate-2018/wiki/User-Guide)
-- [Documentation ToDo](/daveseah/netcreate-2018/Documentation-ToDo)
-- [Decision Log](/daveseah/netcreate-2018/wiki/Decision-Log)
-- [Useful Reading](/daveseah/netcreate-2018/wiki/Informative-Reads)
+- [Home](/)
+- [**Installation Guide**](Installation-Guide)
+- [Release Notes](Release-Notes)
+- [**User Guide**](User-Guide)
+- [Documentation ToDo](Documentation-ToDo)
+- [Decision Log](Decision-Log)
+- [Useful Reading](Informative-Reads)
 
 DESIGN
 
-- [Design Goals](/daveseah/netcreate-2018/wiki/WIP-System-Overview-for-Demo)
-- [Code Review: Old UI Dataflow](/daveseah/netcreate-2018/wiki/Review-of-AutoCompleteDemo) and followup [UI Dataflow Design](/daveseah/netcreate-2018/wiki/UI-Dataflow-Design)
-- [UNISYS Architecture](/daveseah/netcreate-2018/wiki/UNISYS-Architecture)
+- [Design Goals](WIP-System-Overview-for-Demo)
+- [Code Review: Old UI Dataflow](Review-of-AutoCompleteDemo) and followup [UI Dataflow Design](UI-Dataflow-Design)
+- [UNISYS Architecture](UNISYS-Architecture)
 - [User Sessions](Users-Sessions)
 - [Developer Reference](Developer-Reference)
 
 REFERENCE
 
-- [UNISYS Reference](/daveseah/netcreate-2018/wiki/UNISYS-Reference)
-- [UNISYS Component](/daveseah/netcreate-2018/wiki/UNISYS-Component)
-- [Debugging Guide](/daveseah/netcreate-2018/wiki/Debugging-HowTo)
-- [D3 Best Practices](/daveseah/netcreate-2018/wiki/D3-Best-Practices)
-- [Git and GitHub Primer](/daveseah/netcreate-2018/wiki/GitHub)
+- [UNISYS Reference](UNISYS-Reference)
+- [UNISYS Component](UNISYS-Component)
+- [Debugging Guide](Debugging-HowTo)
+- [D3 Best Practices](D3-Best-Practices)
+- [Git and GitHub Primer](GitHub)
