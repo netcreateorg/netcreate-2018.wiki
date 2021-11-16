@@ -1,6 +1,6 @@
 PROJECT INFO
 
-- [Home](/)
+- [Home]()
 - [**Installation Guide**](Installation-Guide)
 - [Release Notes](Release-Notes)
 - [**User Guide**](User-Guide)
