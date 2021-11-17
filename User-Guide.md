@@ -68,7 +68,14 @@ Use the template to set:
 
 * The name of the database to be displayed in the (?) popup
 * A short description of the database to be displayed in the (?) popup
-* Whether a user needs to login to view the graph.  To hide the graph until the user is logged in, set `requireLogin` to true.  If `requireLogin` is missing or `false` (default), then the graph is always visible.
+* Whether a user needs to login to view the graph.  To hide the graph until the user is logged in, set `requireLogin` to true.  If `requireLogin` is missing or `false` (default), then the graph is always visible.  IMPORTANT: In JSON, `"false"` with quotes evaluates to `true`.  So the entry should be:
+```
+"requireLogin": true   // NOTE no quotes around 'true'
+```
+or
+```
+"requireLogin": false  // NOTE no quotes around 'false'
+```
 
 
 You can define 8 aspects of the node and edge forms:
