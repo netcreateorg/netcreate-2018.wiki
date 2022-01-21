@@ -4,7 +4,7 @@ PROJECT INFO
 - [**Installation Guide**](Installation-Guide)
 - [Release Notes](Release-Notes)
 - [**User Guide**](User-Guide)
-- [Using Templates](Using-Templates)
+  - [Using Templates](Using-Templates)
 - [Documentation ToDo](Documentation-ToDo)
 - [Decision Log](Decision-Log)
 - [Useful Reading](Informative-Reads)
