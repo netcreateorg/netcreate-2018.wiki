@@ -31,7 +31,9 @@ You can define 8 aspects of the node and edge forms:
 
 ### Default Template
 
-New projects are started using the default template.  You can modify the default template at `build/app/assets/templates/_default.template`.  Be sure to commit any modifications you want to make permanent.
+New projects are started using the default template.  You can modify the default template at `build/app/assets/templates/_default.toml.template`.  Be sure to commit any modifications you want to make permanent.
+
+When starting a project, if a template is missing, the system will load the default template.  e.g. if staring `tacitus.json` and there is no `tacitus.template.toml` file, it will load `_default.toml.template`.
 
 
 ### Labels
