@@ -53,10 +53,14 @@ Clone the repo from Github:
 
 This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on.
 
+### Creating a data folder
+
 Before you run Net.Create for the first time, you also need to create a `runtime` directory in the `build` directory, which contains your individual user data and template files. The install process does not automatically create this directory.
 
 1. enter `cd ~/dev/netcreate-2018/build/`
 2. enter `mkdir runtime`
+
+The template and data files for any networks you create are stored in this runtime folder. 
 
 ### Running NetCreate
 
