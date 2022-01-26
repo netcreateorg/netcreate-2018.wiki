@@ -23,7 +23,7 @@ If you are installing on a clean system, you will need to install **[`Git`](http
 3. enter `cd ~; mkdir dev` (creates a 'dev' directory in your user folder)
 4. enter `touch .zshrc` (if you are running macos earlier than Catalina, use `touch .bash_profile` instead)
 4. enter `mkdir .nvm` (creates important folder for next step)
-5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation))
+5. enter `curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | zsh` (install nvm; double-check that this is up-to-date on [official nvm install page](https://github.com/creationix/nvm#installation)). (if you are running macos earlier than Catalina, replace the `zsh` at the end of this command with `bash`)
 6. enter `cd dev` (switch to your 'dev' folder)
 7. enter `nvm install 10.22` (install our required version of NodeJS)
 8. enter `nvm use 10.22` (tell system to use NodeJS 10.22 for this directory)
@@ -46,11 +46,17 @@ Clone the repo from Github:
 1. open **Terminal** app
 2. enter `cd ~/dev`
 3. enter `git clone https://github.com/netcreateorg/netcreate-2018.git` (you may be prompted to enter your github user/password)
-4. enter `git checkout dev`
-5. enter `cd netcreate-2018/build`
-6. enter `npm ci`
+4. enter `cd netcreate-2018`
+5. enter `git checkout dev`
+6. enter `cd build`
+7. enter `npm ci`
 
-This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on. 
+This should load all the dependencies from the Internet. It may take several minutes. This takes care of the installation of the code, so you will just be running and updating the project from this point on.
+
+Before you run Net.Create for the first time, you also need to create a `runtime` directory in the `build` directory, which contains your individual user data and template files. The install process does not automatically create this directory.
+
+1. enter `cd ~/dev/netcreate-2018/build/`
+2. enter `mkdir runtime`
 
 ### Running NetCreate
 
