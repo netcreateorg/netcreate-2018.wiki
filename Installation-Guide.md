@@ -67,7 +67,8 @@ The template and data files for any networks you create are stored in this runti
 To run the project from the `build` directory.
 
 * open **Terminal** and `cd` to the project's `build` directory (e.g. `cd ~/dev/netcreate-2018/build`
-* enter `npm run dev` (compile and run the project), or optionally, you can use `./nc.js --dataset=projectname` to automatically create/load a specific database and template file. See the [User Guide](/daveseah/netcreate-2018/wiki/User-Guide) for more information.
+* enter `./nc.js --dataset=MyNetwork` where "MyNetwork" is either the name of a network with existing loki/template files in the runtime directory or a new network for which you would like to create these files. See the [User Guide](/daveseah/netcreate-2018/wiki/User-Guide) for more information.
+    * Deprecated: To run a default network, use `npm run dev`. The template/loki files for a default network will not be automatically created and this command will likely return `error: Initialization error - Cannot find module` response and Net.Create will not run.
 * open Chrome on the same computer and browse to **localhost:3000**
 * optionally open Chrome on another computer on the same LAN and browser to the "client" address shown on the terminal output (you may need to scroll up to see it)
 
