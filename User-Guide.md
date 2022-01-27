@@ -25,7 +25,7 @@ To generate access tokens:
 
 1. Open your browser to http://localhost:3000/ (or whatever URL you're using)
 2. Open the Developer Web Console
-3. Type `ncMakeTokens('class','project',30)` -- where `class ` is a short designation of class name, `project` is any project name, and 30 is the number of tokens you want to generate. e.g. `ncMakeTokens('hist101','tacitus',50)`
+3. Type `ncMakeTokens('class','project','dataset',30)` -- where `class ` is a short designation of class name, `project` is any project name, 'dataset' is the name of the loki/template file you're working with, and 30 is the number of tokens you want to generate. e.g. `ncMakeTokens('hist101','tacitus','Tacitus',50)`
 4. Copy the list of tokens output in the console and hand them out to students. 
 
 See [Pull Request #32](https://github.com/daveseah/netcreate-2018/pull/32) for more information.
