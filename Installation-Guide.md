@@ -6,13 +6,15 @@ WORK IN PROGRESS - UPDATED 08/15/2018
 tested on clean MacOS 10.13.6 (High Sierra) system
 tested on clean Windows 10 Pro (version 1803 build 17134.345) running WLS Ubuntu
 ```
-NetCreate is a webapp that runs on a local area network (LAN). The
+NetCreate is a webapp that runs on a local area network (LAN) on MacOS (or on an Ubuntu server at Digital Ocean). The
 
 * You will **install** the code on a server computer (the "appserver" running on MacOS)
 * The appserver is **run** using the **Terminal** app by entering command-line instructions.
 * People access the app from client computers using the Chrome browser. They must be on the same LAN, but can be PC or Mac.
 
 After **initial setup**, you'll need to **run** and occasionally **update** the software.
+
+***If you are new to the command line or would like some entry-level guidance,*** we have a [Getting Started For Folks New To Technology guide](http://netcreate.org/documentation/) available that will offers some tips and tricks for installation and troubleshooting. Some initial documentation on Digital Ocean installation is available in the Getting-Started documentation.
 
 ## Installing the Development Environment
 
