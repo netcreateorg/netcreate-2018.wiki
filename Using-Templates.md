@@ -114,3 +114,7 @@ All other parameters are ignored.
 * If you edit the template, always check the web console as you load the app to make sure there aren't any errors.  The system should report errors in the template.
 
 * To load an edited template, you need to restart the app.
+
+* If you are inadvertently locked out of editing templates (e.g. someone was in the middle of editing a template when they lost their connection), you can either:
+  a). Reload the server (use the terminal to quit and restart NetCreate), or
+  b). Use the `ncUnlockAll()` command in the web console to reset the template locking.  You'll need to reload the page after running this.  USE CAUTION when doing this as you may inadvertently interrupt someone legitimately editing the template.
