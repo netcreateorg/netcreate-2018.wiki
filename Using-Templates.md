@@ -2,6 +2,7 @@
 
 (This duplicates some of the information on https://github.com/netcreateorg/netcreate-2018/wiki/User-Guide -- the "Using Templates" section should be removed from User Guide and linked here)
 
+[This should be rewritten for developers, advanced users, and novice users]
 
 Use the template to set:
 
