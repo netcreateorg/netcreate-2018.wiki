@@ -5,6 +5,7 @@ PROJECT INFO
 - [Release Notes](Release-Notes)
 - [**User Guide**](User-Guide)
   - [Using Templates](Using-Templates)
+  - [Database Version Documentation](Database-Versions)
 - [Documentation ToDo](Documentation-ToDo)
 - [Decision Log](Decision-Log)
 - [Useful Reading](Informative-Reads)
