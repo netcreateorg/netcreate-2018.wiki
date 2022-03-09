@@ -4,9 +4,34 @@ TO DO
 
 * [ ] Top section needs to be reconciled with bottom section (starting with "Using Templates")
 
+
+
+# Using Templates
+
+Templates define four key data:
+
+1. Project-specific options -- e.g. `requireLogin`, `allowLoggedInUserToImport`
+2. Node field definitions, including selectable node types and corresponding colors
+3. Edge field definitions, including selectable edge types and corresponding colors
+4. Header labels to use when exporting and importing
+
+
+
+Each project has its own template definition file called `*.template.toml`
+
+
+
+The `.toml` template files can be edited manually using any text editor.  But it is generally easier to use the built-in TOML editor.
+
+
+
+---
+
 # New Template Format
 
-As of version 1.4 (this version), the new template format now uses TOML, not JSON.  The [TOML](https://toml.io/en/) format is a much more human-friendly file format for settings.
+
+
+As of version 1.4 (March 2022), the new template format now uses TOML, not JSON.  The [TOML](https://toml.io/en/) format is a much more human-friendly file format for settings.
 
 The new template files have an extension of `*.template.toml`.  
 
@@ -35,8 +60,8 @@ IMPORTANT:
 
 To edit a template:
 
-1. Start NetCreate on the server
-2. Log onto NetCreate as an admin
+1. Start Net.Create on the server
+2. Log onto Net.Create as an admin
 3. Select the "More..." tab
 4. Select the "Edit Template" tab
 
@@ -289,10 +314,13 @@ Use the template to set:
 * The name of the database to be displayed in the (?) popup
 * A short description of the database to be displayed in the (?) popup
 * Whether a user needs to login to view the graph.  To hide the graph until the user is logged in, set `requireLogin` to true.  If `requireLogin` is missing or `false` (default), then the graph is always visible.  IMPORTANT: In JSON, `"false"` with quotes evaluates to `true`.  So the entry should be:
+
 ```
 "requireLogin": true   // NOTE no quotes around 'true'
 ```
+
 or
+
 ```
 "requireLogin": false  // NOTE no quotes around 'false'
 ```
@@ -322,6 +350,7 @@ When starting a project, if a template is missing, the system will load the defa
 Set the `label` parameter of the field to define custom labels for the form.  (Note the node field `label` itself has a `label` field).
 
 e.g.
+
 ```
     "label": {
                 "label":    "Node Title",
@@ -343,6 +372,7 @@ Note there is a default option with an id of `""` to catch node types that have 
 Options can only be defined for node `type` and edge `type` fields.  They will be ignored on other fields.
 
 e.g.
+
 ```
     "type":  {
                 "label":    "Type",
@@ -370,6 +400,7 @@ e.g.
 Set the `hidden` parameter of the field to `true` to hide the form element.  The default is `false`.
 
 e.g. this will hide the "info" field:
+
 ```
     "info":     {
                   "label": "Approximate Date of Interaction",
