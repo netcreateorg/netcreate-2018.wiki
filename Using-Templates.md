@@ -1,5 +1,9 @@
 See #194
 
+TO DO
+
+* [ ] Top section needs to be reconciled with bottom section (starting with "Using Templates")
+
 # New Template Format
 
 As of version 1.4 (this version), the new template format now uses TOML, not JSON.  The [TOML](https://toml.io/en/) format is a much more human-friendly file format for settings.
