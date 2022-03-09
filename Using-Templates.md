@@ -49,6 +49,18 @@ You can edit the current template in a variety of ways.
 * New Template
 * Import Template File
 
+
+## Locking Templates
+
+See #200
+
+While editing templates, you cannot edit nodes or edges.  This is because changes to the Template can affect how Nodes and Edges behave and are displayed.  Changes to the template can also result in changes to the dataset (e.g. one node type is remapped to another node type).
+
+Conversely, when you are editing a node or edge, you are not allowed to edit templates.
+
+There is a warning message displayed on the Node/Edge if this occurs.
+
+
 ## "Edit Node Types" / "Edit Edge Types"
 
 Click on the "Edit Node Types" button to edit the node types defined in the current template.
@@ -75,6 +87,16 @@ The `label` field determines what is displayed in the popup menu for Type in the
 **New "color" setting for Edge Types**
 
 * Colors for edge types was partially defined and implemented previously.  With the template change, it was easy to add the feature.  So now you can define a different line color for each edge type.  Keep in mind the transparency settings will affect how the edge colors appear.
+
+
+When editing node types or edge types, if you use the "Change To" field, Net.Create will automatically update your dataset for you: any nodes and edges using the original "Label" type will be updated to use the new "Change To" type.  This change is executed as soon as you click "Save Changes".  Your dataset file on disk will be updated immediately.
+
+
+### NOTES
+
+* If you inadvertently add a row and leave the "Label" field blank, the system will remove the row when it saves.
+* The system automatically adds a "blank default" type option so that Node Types and Edge Types can be set to an un-selected blank state.  This is completely invisible to the user.
+
 
 ## "Edit Current Template"
 
