@@ -3,6 +3,7 @@ See #194
 TO DO
 
 * [ ] Top section needs to be reconciled with bottom section (starting with "Using Templates")
+* [ ] Rewrite for Developer vs User perspective
 
 
 
@@ -22,6 +23,22 @@ Each project has its own template definition file called `*.template.toml`
 
 
 The `.toml` template files can be edited manually using any text editor.  But it is generally easier to use the built-in TOML editor.
+
+
+
+### `_default.template.toml` vs `template-schema.js`
+
+`template-schema.js` defines the core format of the template toml file.  It lists ALL available parameters, sets some json-editor-specific settings, and has help text.  This is the source of truth for templates.  
+
+* This should not be touched by anyone but developers.
+
+
+
+`_default.template.toml` is used as the starting point for any new template file.  If a dataset is requested that does not have a template file, it is cloned from `_default.template.toml`.  So you can use this to define a starting point for projects.  Use this to set stuff like default node and edge types, common feature parameters etc.  The defaults established in the `_default.template.toml` file can differ from those set by `template-schema.js`, and will in fact override those in `template-schema.js`.  
+
+* Administrators might want to modify this to establish a baseline for all projects and then commit it to the repo for all projects.
+
+* Curriculum designers can modify this for their local projects.  They should not commit this to the repo unless the intent is for ALL Net.Create users across all organizations to use these defaults.
 
 
 
@@ -188,7 +205,7 @@ Saves will overwrite the exisitng `<projectname>.template.toml` file.  The previ
 
 # SCHEMA
 
-JSON-Editor requires a JSON schema definition in order to properly render the template for editing.  The schema is defined in `build/app/view/netcreate/template-logic.js`.  The schema is intimately tied to the internal data structures, so we do not recommend changing the schema.
+JSON-Editor requires a JSON schema definition in order to properly render the template for editing.  The schema is defined in `build/app/view/netcreate/template-schema.js`.  The schema is intimately tied to the internal data structures, so we do not recommend changing the schema.
 
 Any template data that are loaded rely on the schema for validation and formatting.
 
@@ -205,18 +222,19 @@ These are general settings that apply to the whole template and are saved at the
   * `hidden` -- When true, hides the "Cite Node" and "Cite Edge" buttons.
 * `requireLogin` -- Users are required to log in before they can view the graph.
 * `hideDeleteNodeButton` -- When true, the "Delete Node" button is removed for admins.  Normally only admins can delete nodes.  This will disallow deleting for everyone if you need to prevent deletions.
+* `allowLoggedInUserToImport` -- When true, any logged in user is allowed to import data.  Normally only admins can import data.
 * `duplicateWarning` -- Warning message to display if user is trying to create a node that already exists
 * `nodeIsLockedMessage` -- Warning message to display if user is trying to edit a node that someone is already editing
 * `edgeIsLockedMessage`-- Warning message to display if user is trying to edit a edge that someone is already editing
+* `templateIsLockedMessage`-- Warning message to display if user is trying to edit a node or edge while the template is being edited.
 * `nodeDefaultTransparency` -- Default transparency for nodes.   You usually want this set to `1.0` otherwise, edges will be displayed behind a translucent node.
 * `edgeDefaultTransparency` -- Default transparency for edges.
 * `searchColor` -- Outline color of nodes selected via search.
 * `sourceColor` -- Outline color of node highlighted during auto complete.
 
+#### Data Fields
 
-#### Fields
-
-The data fields for each node and edge are defined in `nodeDefs` and `edgeDefs`.
+The data fields for each node and edge are defined in `nodeDefs` and `edgeDefs`objects.
 
 Each Node Definition and Edge Definition field has required subfields.
 
@@ -225,7 +243,7 @@ Each Node Definition and Edge Definition field has required subfields.
 * `exportLabel`  -- Label to use for exported csv file field names, e.g. you can have a `displayLabel` of `Id`, but export it as `ID`
 * `help` -- Help text to display on the Node / Edge Editor form (?) button hover.
 * `includeInGraphToolTip` -- nodes only -- When true, this data in this field will be displayed when the user hovers over the node on the graph.
-* `hidden` -- When true (checked), this field will not be displayed in the Node / Edge Editor or Node / Edge table. 
+* `hidden` -- When true (checked), this field will not be displayed in the Node / Edge Editor or Node / Edge table. Also hidden fields will **NOT BE EXPORTED.**
 
 The `select` type requires `options`
 
@@ -245,6 +263,7 @@ In addition to the custom subfields, there are a number of built-in subfields.  
 * `target` -- edge only
 * `created`
 * `updated`
+* `revision`
 
 
 ## Migrating from JSON to TOML
@@ -298,7 +317,28 @@ You can of course decide to update the template files by hand.  I would recommen
   * NOTE that `edgeDef` fields do not use the `includeInGraphTooltip` field.
 * For both `nodeDef` and `edgeDef` fields set to `type = "select"`(e.g. node type and edge type), the `options` definitions no longer require an `id` field.  This was never really used and removing it simplifies the system.
 
+
+
 ---
+
+# Template Limitations
+
+As of 3/2022, there are aspects of Template features that are not yet fully implemented.
+
+* Defining New Parameters -- The application only recognizes and can work with a finite set of built-in parameters.  Even though the Template editing makes it feel like you can define new parameters, the application itself only knows how to work with the ones defined in `template-schema.js`  E.g. you can't just define a new field called "Source" and expect it to work.
+* 
+
+
+
+---
+
+---
+
+---
+
+---
+
+[OLD Writeup as of 3/22 -- Needs review]
 
 
 
