@@ -1,5 +1,3 @@
-Branch: `dev-bl/import`
-
 (See #217)
 
 Net.Create can import nodes and edges via separate `.csv` files.
