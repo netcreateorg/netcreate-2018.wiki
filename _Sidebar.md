@@ -5,6 +5,8 @@ PROJECT INFO
 - [Release Notes](Release-Notes)
 - [**User Guide**](User-Guide)
   - [Using Templates](Using-Templates)
+  - [Exporting Data](Export-Data)
+  - [Importing Data](Import-Data)
   - [Database Version Documentation](Database-Versions)
 - [Documentation ToDo](Documentation-ToDo)
 - [Decision Log](Decision-Log)
