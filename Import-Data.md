@@ -1,5 +1,3 @@
-(See #217)
-
 Net.Create can import nodes and edges via separate `.csv` files.
 
 The easiest way to set up a CSV file for import is to first export a few nodes/edges from your existing project.  They key is to set up the Template first with the appropriate headers.  Then you can export and modify the csv files, then reimport them.
@@ -159,6 +157,10 @@ Template editing, importing data, and node and edge editing are all mutually exc
 Every once in a while, the release message is lost and the edit lock remains in place.  If this happens, an administrator can go to the More > Import / Export panel and click the "Force Unlock All" button to release the edit lock and re-enable template editing, importing, and node and edge editing.
 
 WARNING: Use this with utmost caution! If someone is actively editing or importing, you can delete their work, or even worse, corrupt the database!
+
+---
+
+For more information, see #217.
 
 
 
