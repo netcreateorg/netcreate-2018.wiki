@@ -36,7 +36,7 @@ Since we're using `.csv` as the export/import data format, there are a few consi
 4. Click the "Export Nodes" button and save the nodes file.
 5. Click the "Export Edges" button and save the edges file.
 
-NOTE: Net.Create only exports the currently visible nodes and edges.  See [[Selecting-Nodes/Edges]] below 
+NOTE: Net.Create only exports the currently visible nodes and edges.  See "Selecting Nodes/Edges" below 
 
 
 # Who can Export?
