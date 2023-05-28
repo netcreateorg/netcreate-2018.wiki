@@ -39,7 +39,7 @@ Templates are defined in two places: `_default.template.toml` and `template-sche
 
 **This should not be touched by anyone but developers!!!**
 
-See [[SCHEMA](https://github.com/netcreateorg/netcreate-2018/wiki/Using-Templates/_edit#schema)](#schema), below, for more information.
+See [SCHEMA](#schema), below, for more information.
 
 
 
