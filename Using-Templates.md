@@ -1,15 +1,8 @@
 See #194
 
-TO DO
-
-* [ ] Top section needs to be reconciled with bottom section (starting with "Using Templates")
-* [ ] Rewrite for Developer vs User perspective
-
-
-
 # Using Templates
 
-Templates define four key data:
+Templates define four key data for projects:
 
 1. Project-specific options -- e.g. `requireLogin`, `allowLoggedInUserToImport`
 2. Node field definitions, including selectable node types and corresponding colors
@@ -26,19 +19,27 @@ The `.toml` template files can be edited manually using any text editor.  But it
 
 
 
-### `_default.template.toml` vs `template-schema.js`
+### Templates and New Projects
 
-`template-schema.js` defines the core format of the template toml file.  It lists ALL available parameters, sets some json-editor-specific settings, and has help text.  This is the source of truth for templates.  
+Templates are defined in two places: `_default.template.toml` and `template-schema.js`.
 
-* This should not be touched by anyone but developers.
+#### `_default.template.toml`
 
-
-
-`_default.template.toml` is used as the starting point for any new template file.  If a dataset is requested that does not have a template file, it is cloned from `_default.template.toml`.  So you can use this to define a starting point for projects.  Use this to set stuff like default node and edge types, common feature parameters etc.  The defaults established in the `_default.template.toml` file can differ from those set by `template-schema.js`, and will in fact override those in `template-schema.js`.  
+`_default.template.toml` is used as the starting point for any new template file.  If a dataset is requested that does not already have a template file, it is cloned from `_default.template.toml`.  So you can use this to define a starting point for projects.  Use this to set stuff like default node and edge types, common feature parameters etc.  The defaults established in the `_default.template.toml` file can differ from those set by `template-schema.js`, and will in fact override those in `template-schema.js`.  
 
 * Administrators might want to modify this to establish a baseline for all projects and then commit it to the repo for all projects.
 
 * Curriculum designers can modify this for their local projects.  They should not commit this to the repo unless the intent is for ALL Net.Create users across all organizations to use these defaults.
+
+* The file can be found at `/build/public/templates/_default.template.toml`.  
+
+#### `template-schema.js`
+
+`template-schema.js` defines the core format of the template toml file.  It lists ALL available parameters, sets some json-editor-specific settings, and has help text.  This is the source of truth for templates.  
+
+**This should not be touched by anyone but developers!!!**
+
+See [[SCHEMA](https://github.com/netcreateorg/netcreate-2018/wiki/Using-Templates/_edit#schema)](#schema), below, for more information.
 
 
 
@@ -48,7 +49,7 @@ The `.toml` template files can be edited manually using any text editor.  But it
 
 
 
-As of version 1.4 (March 2022), the new template format now uses TOML, not JSON.  The [TOML](https://toml.io/en/) format is a much more human-friendly file format for settings.
+As of version 1.4 (March 2022), the new template format now uses TOML, not JSON.  The [[TOML](https://toml.io/en/)](https://toml.io/en/) format is a much more human-friendly file format for settings.
 
 The new template files have an extension of `*.template.toml`.  
 
@@ -130,14 +131,18 @@ The `label` field determines what is displayed in the popup menu for Type in the
 
 * Colors for edge types was partially defined and implemented previously.  With the template change, it was easy to add the feature.  So now you can define a different line color for each edge type.  Keep in mind the transparency settings will affect how the edge colors appear.
 
-
 When editing node types or edge types, if you use the "Change To" field, Net.Create will automatically update your dataset for you: any nodes and edges using the original "Label" type will be updated to use the new "Change To" type.  This change is executed as soon as you click "Save Changes".  Your dataset file on disk will be updated immediately.
 
+**Default "No Type Selected" Type**
+
+A blank label will set the default "No Type Selected" type color.  If this is missing, just add a new type with a blank label.  Note that the order of the types is the order they will be displayed in the LEGEND/KEY, so move them up/down as you want.
+
+Extra blank labels will be removed when the template is saved.  Only the first blank is kept.
 
 ### NOTES
 
 * If you inadvertently add a row and leave the "Label" field blank, the system will remove the row when it saves.
-* The system automatically adds a "blank default" type option so that Node Types and Edge Types can be set to an un-selected blank state.  This is completely invisible to the user.
+* ~~The system automatically adds a "blank default" type option so that Node Types and Edge Types can be set to an un-selected blank state.  This is completely invisible to the user.~~ [DEPRECATED as of 5/2023: The default type is now directly editable, see 'Default "No Type Selected" Type' above.
 
 
 ## "Edit Current Template"
@@ -265,6 +270,21 @@ In addition to the custom subfields, there are a number of built-in subfields.  
 * `updated`
 * `revision`
 
+#### Updating `_default.template.toml`
+
+If you change the `template-schema.js` the `_default.template.toml` will no longer reflect the settings in the schema.  If you want `_default.template.toml` to match the settings in `template-schema.js`, you need to regenerate the `_default.template.tom` file.
+
+This is easy to do with with a browser.
+
+1. Start Net.Create
+2. In a browser window"
+   1. load the app
+   2. open a developer console
+   3. enter `ncRegenerateDefaultTemplate()`
+
+This will generate a new `_default.template.toml` file in `/build/public/templates/_default.template.toml`.  You can then copy this to any new installs.
+
+
 
 ## Migrating from JSON to TOML
 
@@ -326,147 +346,7 @@ You can of course decide to update the template files by hand.  I would recommen
 As of 3/2022, there are aspects of Template features that are not yet fully implemented.
 
 * Defining New Parameters -- The application only recognizes and can work with a finite set of built-in parameters.  Even though the Template editing makes it feel like you can define new parameters, the application itself only knows how to work with the ones defined in `template-schema.js`  E.g. you can't just define a new field called "Source" and expect it to work.
-* 
 
 
 
----
-
----
-
----
-
----
-
-[OLD Writeup as of 3/22 -- Needs review]
-
-
-
-
-# Using Templates
-
-(This duplicates some of the information on https://github.com/netcreateorg/netcreate-2018/wiki/User-Guide -- the "Using Templates" section should be removed from User Guide and linked here)
-
-[This should be rewritten for developers, advanced users, and novice users]
-
-Use the template to set:
-
-* The name of the database to be displayed in the (?) popup
-* A short description of the database to be displayed in the (?) popup
-* Whether a user needs to login to view the graph.  To hide the graph until the user is logged in, set `requireLogin` to true.  If `requireLogin` is missing or `false` (default), then the graph is always visible.  IMPORTANT: In JSON, `"false"` with quotes evaluates to `true`.  So the entry should be:
-
-```
-"requireLogin": true   // NOTE no quotes around 'true'
-```
-
-or
-
-```
-"requireLogin": false  // NOTE no quotes around 'false'
-```
-
-
-You can define 8 aspects of the node and edge forms:
-
-1. The form field *label*, e.g. "Notes" or "Signifcance"
-2. The `type` *options* for both nodes and edges, e.g. "Person", 'Group", etc.
-3. The *color* of the node type, e.g. red for "Person"
-4. Whether the field should be shown or *hidden* on both the Node Panel and the Node Table and Edge Table views.
-5. The *order* of the options fields are defined by the order they appear in the template.
-6. The duplicate node warning message "You’re entering a duplicate node.  Do you want to View the Existing node, or Continue creating?"
-7. The source node is locked warning message "This node is currently being edited by someone else, please try again later."
-8. The edge is locked warning message "This edge is currently being edited by someone else, please try again later."
-         
-
-### Default Template
-
-New projects are started using the default template.  You can modify the default template at `build/app/assets/templates/_default.toml.template`.  Be sure to commit any modifications you want to make permanent.
-
-When starting a project, if a template is missing, the system will load the default template.  e.g. if staring `tacitus.json` and there is no `tacitus.template.toml` file, it will load `_default.toml.template`.
-
-
-### Labels
-
-Set the `label` parameter of the field to define custom labels for the form.  (Note the node field `label` itself has a `label` field).
-
-e.g.
-
-```
-    "label": {
-                "label":    "Node Title",
-                "help":     "A short title for the node",
-                "_cmt4":    "/// `Label` is always required and cannot be hidden"
-             },
-```
-
-### Node/Edge Types
-
-Node type options and Edge type options are defined as an array.  Each type can have as many options as you want.
-
-Node types have an additional `color` parameter that will be used to set the color of the node circle on the graph.
-
-Colors are defined as hex: `#AABBCC`
-
-Note there is a default option with an id of `""` to catch node types that have not been defined.  These will be displayed as light gray.
-
-Options can only be defined for node `type` and edge `type` fields.  They will be ignored on other fields.
-
-e.g.
-
-```
-    "type":  {
-                "label":    "Type",
-                "help":     "Multiple people are a 'Group'",
-                "hidden":   false,
-                "options": [
-                  {
-                    "_comment": "Default color when nothing is selected",
-                    "id":       "",
-                    "label":    "",
-                    "color":    "#EEEEEE"
-                  },
-                  {
-                    "id":    "person",
-                    "label": "Person",
-                    "color": "#66CCFF"
-                  },
-                  ...
-                ]
-              }
-```
-
-### Hiding Fields
-
-Set the `hidden` parameter of the field to `true` to hide the form element.  The default is `false`.
-
-e.g. this will hide the "info" field:
-
-```
-    "info":     {
-                  "label": "Approximate Date of Interaction",
-                  "help":  "",
-                  "hidden": true
-                },
-```
-
-### "Update"
-
-The "Update" definition in the template does not actually create a new field.  It is a hack that is only used to show or hide the tooltip in the graph.  The actual data is read from `node.meta.updated`, which is automatically generated by the system.
-
-As such, only the following parameters are valid:
-
-* `displayLabel`
-* `includeInGraphTooltip`
-
-All other parameters are ignored.
-
-
-### Tips
-
-* If you edit the template, always check the web console as you load the app to make sure there aren't any errors.  The system should report errors in the template.
-
-* To load an edited template, you need to restart the app.
-
-* **Locked Out** -- If you are inadvertently locked out of editing templates (e.g. someone was in the middle of editing a template when they lost their connection), you can either:
-  a). Reload the server (use the terminal to quit and restart NetCreate), or
-  b). Use the `ncUnlockAll()` command in the web console to reset the template locking.  You'll need to reload the page after running this.  USE CAUTION when doing this as you may inadvertently interrupt someone legitimately editing the template.
+[[Old v1.3 (pre-2022) Template Documentation](Using-Templates-2020)
