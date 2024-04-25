@@ -62,3 +62,7 @@ To target a specific database:
 For example: `http://netcreate.org/SampleNetworks/Package/#/`
 
 Becomes: `http://netcreate.org/SampleNetworks/Package/?dataset=2020-02-06_Tacitus#/`
+
+### Caveats
+
+NOTE: Comments as implemented as of April 2024 requires login in order to track read/unread status.
