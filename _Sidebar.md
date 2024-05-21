@@ -5,6 +5,8 @@ PROJECT INFO
 - [Release Notes](Release-Notes)
 - [**User Guide**](User-Guide)
   - [Using Templates](Using-Templates)
+    - [Edit Template](Edit-Template)
+    - [Template Technical Overview](Template-Technical-Overview)
   - [Migrating Data](Migrating-Data)
   - [Exporting Data](Export-Data)
   - [Importing Data](Import-Data)
