@@ -2,7 +2,7 @@ Using the "Edit Template" tab in admin mode.
 
 **AUDIENCE**: This feature intended for use by researchers and advanced users only.
 
-### Table of Contents
+### TABLE OF CONTENTS
 
   - [IMPORTANT](#important)
   - [To edit a template](#to-edit-a-template)
