@@ -1,5 +1,3 @@
-# Edit Template
-
 ### Table of Contents
 
   - [IMPORTANT](#important)
