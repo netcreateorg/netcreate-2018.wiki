@@ -348,5 +348,17 @@ As of 3/2022, there are aspects of Template features that are not yet fully impl
 * Defining New Parameters -- The application only recognizes and can work with a finite set of built-in parameters.  Even though the Template editing makes it feel like you can define new parameters, the application itself only knows how to work with the ones defined in `template-schema.js`  E.g. you can't just define a new field called "Source" and expect it to work.
 
 
+---
+
+# Template History
+
+Template Version numbers are tied to version release numbers.  e.g. references in the code to a 1.3 template refer to the Release v1.3.
+
+Rough history of changes:
+* v1.0 JSON Template with static Node/Edge field definitions.
+* v1.3 TOML Template replaces JSON Template
+* v1.5 Custom Node/Edge field definitions are introduced.
+
+---
 
 [[Old v1.3 (pre-2022) Template Documentation](Using-Templates-2020)
