@@ -1,3 +1,5 @@
+Using the "Edit Template" tab in admin mode.
+
 ### Table of Contents
 
   - [IMPORTANT](#important)
